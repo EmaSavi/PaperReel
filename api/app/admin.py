@@ -9,16 +9,18 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .models import Device, Invite, Record, User, iso, utcnow
-from .security import hash_value, new_invite_code
+from .security import hash_value, new_invite_code, normalize_invite
 
 
-def create_invites(db: Session, secret: str, count: int, note: str | None = None, expires_days: int = 30) -> list[str]:
+def create_invites(db: Session, secret: str, count: int, note: str | None = None, expires_days: int = 30,
+                   created_by: int | None = None) -> list[str]:
     codes: list[str] = []
     expires = utcnow() + timedelta(days=expires_days)
     for _ in range(count):
         code = new_invite_code()
         norm = code.replace("-", "")[2:]
-        db.add(Invite(code_hash=hash_value(secret, "invite", norm), note=note, expires_at=expires))
+        db.add(Invite(code_hash=hash_value(secret, "invite", norm), note=note, expires_at=expires,
+                      created_by=created_by))
         codes.append(code)
     db.commit()
     return codes
@@ -30,10 +32,40 @@ def list_users(db: Session) -> list[dict]:
         devs = db.query(func.count(Device.id), func.max(Device.last_seen_at)).filter(Device.user_id == u.id).one()
         recs = db.query(func.count(Record.key)).filter(Record.user_id == u.id, Record.deleted.is_(False)).scalar()
         out.append(
-            {"id": u.id, "name": u.name, "created_at": iso(u.created_at), "devices": devs[0],
-             "last_seen_at": iso(devs[1]), "records": recs}
+            {"id": u.id, "name": u.name, "is_admin": bool(u.is_admin), "created_at": iso(u.created_at),
+             "devices": devs[0], "last_seen_at": iso(devs[1]), "records": recs}
         )
     return out
+
+
+def invite_status(inv: Invite, now=None) -> str:
+    if inv.used_at is not None:
+        return "used"
+    return "expired" if inv.expires_at <= (now or utcnow()) else "open"
+
+
+def list_invites(db: Session, created_by: int, limit: int = 50) -> list[dict]:
+    """Invites a user created from the app, newest first. Codes are stored hashed, so they cannot be shown again."""
+    now = utcnow()
+    rows = db.query(Invite).filter(Invite.created_by == created_by).order_by(Invite.id.desc()).limit(limit).all()
+    names = {u.id: u.name for u in db.query(User).filter(User.id.in_([r.used_by for r in rows if r.used_by]))}
+    return [
+        {"id": r.id, "note": r.note, "created_at": iso(r.created_at), "expires_at": iso(r.expires_at),
+         "used_at": iso(r.used_at), "used_by": names.get(r.used_by) if r.used_by else None,
+         "status": invite_status(r, now)}
+        for r in rows
+    ]
+
+
+def find_user(db: Session, secret: str, invite_code: str | None = None, user_id: int | None = None) -> User | None:
+    """The user with this id, or the one who redeemed this invite code."""
+    if user_id is not None:
+        return db.get(User, user_id)
+    norm = normalize_invite(invite_code or "")
+    if not norm:
+        return None
+    inv = db.query(Invite).filter(Invite.code_hash == hash_value(secret, "invite", norm)).one_or_none()
+    return db.get(User, inv.used_by) if inv and inv.used_by else None
 
 
 def main(argv: list[str] | None = None) -> int:

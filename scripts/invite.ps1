@@ -9,13 +9,18 @@
 .EXAMPLE
   ./scripts/invite.ps1 -Api https://paperreels-api.onrender.com -Count 3 -Note "lab friends"
   ./scripts/invite.ps1 -Api https://paperreels-api.onrender.com -Users
+  ./scripts/invite.ps1 -Api https://paperreels-api.onrender.com -MakeAdmin PR-XXXX-XXXX   # the invite that user redeemed
+  ./scripts/invite.ps1 -Api https://paperreels-api.onrender.com -MakeAdmin 3 -Revoke      # by user id (see -Users)
 #>
 param(
   [Parameter(Mandatory = $true)][string]$Api,
   [int]$Count = 1,
   [string]$Note = "",
   [int]$ExpiresDays = 30,
-  [switch]$Users
+  [switch]$Users,
+  # Make a user an admin (can create invites from the app): the invite code they redeemed, or their user id.
+  [string]$MakeAdmin = "",
+  [switch]$Revoke
 )
 $ErrorActionPreference = "Stop"
 $base = $Api.TrimEnd("/")
@@ -29,6 +34,15 @@ if (-not $token) {
 $headers = @{ "X-Admin-Token" = $token }
 
 # The free Render instance may be asleep: the first request can take about a minute.
+if ($MakeAdmin) {
+  $body = @{ admin = -not $Revoke }
+  if ($MakeAdmin -match '^\d+$') { $body.user_id = [int]$MakeAdmin } else { $body.invite_code = $MakeAdmin }
+  $r = Invoke-RestMethod -Method Post -Uri "$base/admin/admins" -Headers $headers -ContentType "application/json" `
+    -Body ($body | ConvertTo-Json) -TimeoutSec 120
+  $state = if ($r.is_admin) { "is now an admin" } else { "is no longer an admin" }
+  Write-Host "$($r.name) (id $($r.id)) $state"
+  return
+}
 if ($Users) {
   Invoke-RestMethod -Method Get -Uri "$base/admin/users" -Headers $headers -TimeoutSec 120 | Format-Table -AutoSize
   return

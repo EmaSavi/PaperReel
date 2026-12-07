@@ -5,6 +5,7 @@ import { copyText } from '../download';
 import { clearLocalData, syncController, useSyncStatus } from '../sync';
 import { useToast } from '../toast';
 import { userStore } from '../userdata';
+import { InvitesPanel } from './InvitesPanel';
 import { Sheet } from './Sheet';
 
 interface Props {
@@ -343,6 +344,8 @@ export function AccountSheet({ open, onClose }: Props) {
                 )}
               </section>
             )}
+
+            {me?.user.is_admin && token && <InvitesPanel token={token} />}
 
             <h3 className="sheet__label">Devices</h3>
             {me ? (

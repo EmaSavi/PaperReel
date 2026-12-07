@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import JSON, BigInteger, Boolean, DateTime, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import JSON, BigInteger, Boolean, DateTime, ForeignKey, Index, Integer, String, Text, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -26,6 +26,8 @@ class Invite(Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime)
     used_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     used_by: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # User who created it from the app (null = created with the admin token / CLI).
+    created_by: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
 
 
 class User(Base):
@@ -35,6 +37,8 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     login_code_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
     login_code_enc: Mapped[str] = mapped_column(Text)
+    # Can create invite codes from the app (set with POST /api/admin/admins).
+    is_admin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class Device(Base):

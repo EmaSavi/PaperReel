@@ -1644,3 +1644,88 @@ html[data-modal] {
 .acct-codecard > .linkbtn {
   margin: 4px 16px 0 0;
 }
+
+/* ---- invites (admins) ---- */
+.invites {
+  margin-top: 18px;
+}
+.invites__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.invites__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.invites__count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-2);
+}
+.invites__count select {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+}
+.invites__fresh {
+  margin-top: 12px;
+  padding: 4px 14px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, #e8a33d 10%, var(--surface-2));
+}
+.invites__fresh ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.invites__fresh li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hairline);
+}
+.invites__code {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.invites__code .acct-code__value {
+  font-size: 1.1rem;
+}
+.invites__note {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.invites__actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.invites__summary {
+  margin-left: 6px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.invites__status {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.invites__status.is-used {
+  color: #7fd1a0;
+}
+.invites__status.is-expired {
+  color: var(--muted);
+}

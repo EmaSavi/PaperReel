@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ..admin import create_invites, list_users
+from ..admin import create_invites, find_user, list_users
 from ..config import Settings
 from ..deps import get_db, get_settings, require_admin
 
@@ -25,3 +25,22 @@ def invites(body: InvitesIn, db: Session = Depends(get_db), settings: Settings =
 @router.get("/users")
 def users(db: Session = Depends(get_db)):
     return list_users(db)
+
+
+class AdminIn(BaseModel):
+    """Pick the user by the invite code they redeemed, or by id (see GET /api/admin/users)."""
+    invite_code: str | None = Field(None, max_length=40)
+    user_id: int | None = None
+    admin: bool = True
+
+
+@router.post("/admins")
+def set_admin(body: AdminIn, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
+    if body.invite_code is None and body.user_id is None:
+        raise HTTPException(400, "Give invite_code or user_id")
+    user = find_user(db, settings.secret_key, body.invite_code, body.user_id)
+    if user is None:
+        raise HTTPException(404, "No user found for that invite code or id")
+    user.is_admin = body.admin
+    db.commit()
+    return {"id": user.id, "name": user.name, "is_admin": user.is_admin}

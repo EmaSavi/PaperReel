@@ -38,7 +38,7 @@ export const isInviteCodeComplete = (input: string): boolean => normalizeInviteC
 
 // ---- errors ----------------------------------------------------------------
 
-export type ApiErrorKind = 'network' | 'unauthorized' | 'bad_request' | 'not_found' | 'gone' | 'rate_limited' | 'server';
+export type ApiErrorKind = 'network' | 'unauthorized' | 'forbidden' | 'bad_request' | 'not_found' | 'gone' | 'rate_limited' | 'server';
 
 export class ApiError extends Error {
   constructor(
@@ -52,7 +52,7 @@ export class ApiError extends Error {
 }
 
 const kindOf = (status: number): ApiErrorKind =>
-  status === 401 ? 'unauthorized' : status === 400 || status === 422 ? 'bad_request' : status === 404 ? 'not_found' : status === 410 ? 'gone' : status === 429 ? 'rate_limited' : 'server';
+  status === 401 ? 'unauthorized' : status === 403 ? 'forbidden' : status === 400 || status === 422 ? 'bad_request' : status === 404 ? 'not_found' : status === 410 ? 'gone' : status === 429 ? 'rate_limited' : 'server';
 
 export type ErrorContext = 'redeem' | 'login' | 'generic';
 
@@ -64,6 +64,8 @@ export function friendlyError(e: unknown, ctx: ErrorContext = 'generic'): string
       return "Can't reach the server right now. You're offline, or the server is down. Your papers still work.";
     case 'unauthorized':
       return ctx === 'login' ? "That login code doesn't match. Check it and try again." : ctx === 'redeem' ? "That invite code isn't valid." : 'Your session has ended. Please log in again.';
+    case 'forbidden':
+      return "Your account can't do that.";
     case 'gone':
       return 'That invite code was already used or has expired. Ask for a new one.';
     case 'rate_limited':
@@ -82,6 +84,8 @@ export function friendlyError(e: unknown, ctx: ErrorContext = 'generic'): string
 export interface ApiUser {
   id: string | number;
   name: string;
+  /** Can create invite codes from the app. */
+  is_admin?: boolean;
 }
 export interface AuthResult {
   token: string;
@@ -99,6 +103,17 @@ export interface MeResult {
   user: ApiUser & { created_at?: string };
   login_code: string | null;
   devices: Device[];
+}
+export type InviteStatus = 'open' | 'used' | 'expired';
+export interface InviteInfo {
+  id: number;
+  note: string | null;
+  created_at: string;
+  expires_at: string;
+  used_at: string | null;
+  /** Name of the friend who redeemed it. */
+  used_by: string | null;
+  status: InviteStatus;
 }
 export interface ApiRecord {
   kind: string;
@@ -122,6 +137,9 @@ export interface ApiClient {
   rotateCode(token: string): Promise<string>;
   removeDevice(token: string, id: string | number): Promise<void>;
   sync(token: string, cursor: number, changes: ApiRecord[]): Promise<SyncResponse>;
+  /** Admins only: new invite codes (shown once) plus the updated list of invites they created. */
+  createInvites(token: string, count: number, note?: string): Promise<{ codes: string[]; invites: InviteInfo[] }>;
+  listInvites(token: string): Promise<InviteInfo[]>;
 }
 
 export function createApiClient(base: string = API_BASE, fetchFn: FetchLike = (i, init) => fetch(i, init)): ApiClient {
@@ -168,6 +186,14 @@ export function createApiClient(base: string = API_BASE, fetchFn: FetchLike = (i
       return r.login_code;
     },
     removeDevice: (token, id) => call('DELETE', `me/devices/${encodeURIComponent(String(id))}`, { token, empty: true }),
+    async createInvites(token, count, note) {
+      const r = await call<{ codes?: string[]; invites?: InviteInfo[] }>('POST', 'me/invites', { token, body: { count, note: note?.trim() || undefined } });
+      return { codes: Array.isArray(r?.codes) ? r.codes : [], invites: Array.isArray(r?.invites) ? r.invites : [] };
+    },
+    async listInvites(token) {
+      const r = await call<{ invites?: InviteInfo[] }>('GET', 'me/invites', { token });
+      return Array.isArray(r?.invites) ? r.invites : [];
+    },
     async sync(token, cursor, changes) {
       const r = await call<Partial<SyncResponse>>('POST', 'sync', { token, body: { cursor, changes } });
       if (!r || typeof r.cursor !== 'number' || !Array.isArray(r.changes)) throw new ApiError('server', 200, 'malformed sync response');

@@ -45,6 +45,9 @@ production via `DATABASE_URL`. Tables are created at startup (no migration tool 
 | POST | `/api/sync` | bearer | see below |
 | POST | `/api/admin/invites` | `X-Admin-Token` | `{count: 1..50, note?, expires_days?}` → `{codes: [..]}` |
 | GET | `/api/admin/users` | `X-Admin-Token` | → list of users with counts |
+| POST | `/api/admin/admins` | `X-Admin-Token` | `{invite_code? | user_id?, admin=true}` → `{id, name, is_admin}` (user picked by the invite they redeemed) |
+| POST | `/api/me/invites` | Bearer, admin user | `{count: 1..10, note?, expires_days?}` → `{codes, invites}`; 403 if not admin |
+| GET | `/api/me/invites` | Bearer, admin user | → `{invites: [{id, note, created_at, expires_at, used_at, used_by, status}]}` (codes are never shown again) |
 | GET | `/api/img?u=<url-encoded>` | – | proxied image (see below) |
 
 Errors: JSON `{detail}` with 400 (bad input, including schema validation; never 422), 401 (bad/missing token or code),

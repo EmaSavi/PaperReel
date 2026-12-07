@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -24,7 +24,26 @@ def init_db(engine: Engine) -> None:
     from . import models  # noqa: F401  (register tables)
 
     Base.metadata.create_all(engine)
+    _add_missing_columns(engine)
     with Session(engine) as s:
         if s.get(models.Counter, 1) is None:
             s.add(models.Counter(id=1, value=0))
             s.commit()
+
+
+# Columns added after the first deploy. create_all() only creates missing tables, so existing databases get
+# these with ALTER TABLE (works on SQLite and Postgres). Add new columns here, never rename or drop.
+_ADDED_COLUMNS = {
+    "users": [("is_admin", "BOOLEAN NOT NULL DEFAULT FALSE")],
+    "invites": [("created_by", "INTEGER")],
+}
+
+
+def _add_missing_columns(engine: Engine) -> None:
+    insp = inspect(engine)
+    with engine.begin() as conn:
+        for table, cols in _ADDED_COLUMNS.items():
+            have = {c["name"] for c in insp.get_columns(table)}
+            for name, ddl in cols:
+                if name not in have:
+                    conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
