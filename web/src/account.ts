@@ -24,6 +24,8 @@ export interface AccountStore {
   signIn(a: Account): void;
   signOut(notice?: string | null): void;
   clearNotice(): void;
+  /** Merge fresh server info (e.g. from /me) into the signed-in user; no-op when signed out. */
+  updateUser(patch: Partial<ApiUser>): void;
 }
 
 function defaultStorage(): KV | null {
@@ -39,7 +41,12 @@ export function parseAccount(txt: string | null | undefined): Account | null {
   try {
     const r = JSON.parse(txt) as Partial<Account> | null;
     if (r && typeof r.token === 'string' && r.token && r.user && typeof r.user === 'object' && typeof r.user.name === 'string' && r.user.id !== undefined) {
-      return { token: r.token, user: { id: r.user.id, name: r.user.name }, device_name: typeof r.device_name === 'string' ? r.device_name : '' };
+      const u = r.user;
+      const user: ApiUser = { id: u.id, name: u.name };
+      if (typeof u.username === 'string' || u.username === null) user.username = u.username;
+      if (typeof u.has_password === 'boolean') user.has_password = u.has_password;
+      if (typeof u.is_admin === 'boolean') user.is_admin = u.is_admin;
+      return { token: r.token, user, device_name: typeof r.device_name === 'string' ? r.device_name : '' };
     }
   } catch {
     /* corrupt */
@@ -78,6 +85,15 @@ export function createAccountStore(storage: KV | null = defaultStorage()): Accou
     },
     clearNotice() {
       if (state.notice) set({ ...state, notice: null });
+    },
+    updateUser(patch) {
+      const a = state.account;
+      if (!a) return;
+      const user = { ...a.user, ...patch };
+      if ((Object.keys(patch) as (keyof ApiUser)[]).every((k) => a.user[k] === user[k])) return;
+      const next = { ...a, user };
+      persist(next);
+      set({ ...state, account: next });
     },
   };
 }

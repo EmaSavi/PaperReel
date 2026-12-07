@@ -39,6 +39,10 @@ class User(Base):
     login_code_enc: Mapped[str] = mapped_column(Text)
     # Can create invite codes from the app (set with POST /api/admin/admins).
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
+    # Login with username + password (lower-case, unique). Null for accounts made before passwords existed:
+    # the app asks them to set one. The login code stays as the recovery key.
+    username: Mapped[str | None] = mapped_column(String(40), nullable=True, unique=True, index=True)
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
 
 
 class Device(Base):

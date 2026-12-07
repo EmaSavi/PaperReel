@@ -73,8 +73,8 @@ export function SettingsSheet(p: Props) {
 
         <button type="button" className="acct-row" onClick={p.onOpenAccount}>
           <span className="acct-row__label">Account</span>
-          <span className="acct-row__value">
-            {account ? `${account.user.name}${sync.phase === 'offline' ? ' · offline' : ''}` : 'Sign in to sync'}
+          <span className={`acct-row__value${account?.user.has_password === false ? ' is-warn' : ''}`}>
+            {account ? (account.user.has_password === false ? 'Set a password' : `${account.user.name}${sync.phase === 'offline' ? ' · offline' : ''}`) : 'Sign in to sync'}
           </span>
           <span aria-hidden="true">›</span>
         </button>

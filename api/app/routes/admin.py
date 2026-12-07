@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ..admin import create_invites, find_user, list_users
+from ..admin import create_invites, delete_user, find_user, list_users
 from ..config import Settings
 from ..deps import get_db, get_settings, require_admin
 
@@ -25,6 +25,13 @@ def invites(body: InvitesIn, db: Session = Depends(get_db), settings: Settings =
 @router.get("/users")
 def users(db: Session = Depends(get_db)):
     return list_users(db)
+
+
+@router.delete("/users/{user_id}", status_code=204)
+def remove_user(user_id: int, db: Session = Depends(get_db)):
+    if not delete_user(db, user_id):
+        raise HTTPException(404, "User not found")
+    return Response(status_code=204)
 
 
 class AdminIn(BaseModel):

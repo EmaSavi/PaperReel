@@ -5,13 +5,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import AfterValidator, BaseModel
 from sqlalchemy import update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..deps import current_device, get_db, get_settings, rate_limit_auth
 from ..models import Device, Invite, User, utcnow
-from ..security import (consteq, encrypt_code, hash_value, new_login_code, new_token, normalize_invite,
-                        normalize_login)
+from ..security import (PASSWORD_MAX, PASSWORD_MIN, consteq, encrypt_code, hash_password, hash_value, new_login_code,
+                        new_token, normalize_invite, normalize_login, normalize_username, verify_password)
 
 router = APIRouter(prefix="/api/auth", dependencies=[Depends(rate_limit_auth)])
 
@@ -33,8 +34,35 @@ def _device_name(v: str | None) -> str:
 
 class RedeemIn(BaseModel):
     invite_code: str
-    name: Name
+    # Display name; defaults to the username.
+    name: Name | None = None
     device_name: str | None = None
+    # Optional for old clients; the app always sends both.
+    username: str | None = None
+    password: str | None = None
+
+
+class PasswordLoginIn(BaseModel):
+    username: str
+    password: str
+    device_name: str | None = None
+
+
+def check_credentials(db: Session, username: str | None, password: str | None, user_id: int | None = None) -> str:
+    """Validate a new username + password pair; returns the normalised username. 409 if the name is taken."""
+    u = normalize_username(username or "")
+    if u is None:
+        raise HTTPException(400, "Username: 3-30 letters, digits, dots, dashes or underscores")
+    if not password or not PASSWORD_MIN <= len(password) <= PASSWORD_MAX:
+        raise HTTPException(400, f"Password: {PASSWORD_MIN}-{PASSWORD_MAX} characters")
+    taken = db.query(User).filter(User.username == u).one_or_none()
+    if taken is not None and taken.id != user_id:
+        raise HTTPException(409, "That username is taken")
+    return u
+
+
+def user_json(user: User) -> dict:
+    return {"id": user.id, "name": user.name, "username": user.username, "is_admin": bool(user.is_admin)}
 
 
 class LoginIn(BaseModel):
@@ -59,11 +87,22 @@ def redeem(body: RedeemIn, db: Session = Depends(get_db), settings: Settings = D
     now = utcnow()
     if inv.used_at is not None or inv.expires_at <= now:
         raise HTTPException(410, "Invite code already used or expired")
+    username = None
+    if body.username is not None or body.password is not None:
+        username = check_credentials(db, body.username, body.password)
+    name = body.name or username
+    if not name:
+        raise HTTPException(400, "Give a name or a username")
     code = new_login_code()
-    user = User(name=body.name, login_code_hash=hash_value(settings.secret_key, "login", code.replace("-", "")),
-                login_code_enc=encrypt_code(settings.secret_key, code))
+    user = User(name=name, login_code_hash=hash_value(settings.secret_key, "login", code.replace("-", "")),
+                login_code_enc=encrypt_code(settings.secret_key, code), username=username,
+                password_hash=hash_password(body.password) if username else None)
     db.add(user)
-    db.flush()
+    try:
+        db.flush()
+    except IntegrityError:  # two sign-ups raced for the same username
+        db.rollback()
+        raise HTTPException(409, "That username is taken")
     # Atomic single-use claim: only one concurrent redeem can flip used_at from NULL.
     claimed = db.execute(
         update(Invite).where(Invite.id == inv.id, Invite.used_at.is_(None)).values(used_at=now, used_by=user.id)
@@ -73,7 +112,7 @@ def redeem(body: RedeemIn, db: Session = Depends(get_db), settings: Settings = D
         raise HTTPException(410, "Invite code already used or expired")
     token = _new_device(db, settings, user.id, body.device_name)
     db.commit()
-    return {"token": token, "login_code": code, "user": {"id": user.id, "name": user.name}}
+    return {"token": token, "login_code": code, "user": user_json(user)}
 
 
 @router.post("/login")
@@ -89,7 +128,19 @@ def login(body: LoginIn, db: Session = Depends(get_db), settings: Settings = Dep
         raise HTTPException(401, "Invalid login code")
     token = _new_device(db, settings, user.id, body.device_name)
     db.commit()
-    return {"token": token, "user": {"id": user.id, "name": user.name}}
+    return {"token": token, "user": user_json(user)}
+
+
+@router.post("/password")
+def password_login(body: PasswordLoginIn, db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
+    u = normalize_username(body.username)
+    user = db.query(User).filter(User.username == u).one_or_none() if u else None
+    # verify_password does the same work for unknown users, so timing does not reveal which usernames exist
+    if not verify_password(body.password[:PASSWORD_MAX], user.password_hash if user else None) or user is None:
+        raise HTTPException(401, "Wrong username or password")
+    token = _new_device(db, settings, user.id, body.device_name)
+    db.commit()
+    return {"token": token, "user": user_json(user)}
 
 
 @router.post("/logout", status_code=204)

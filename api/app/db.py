@@ -34,9 +34,11 @@ def init_db(engine: Engine) -> None:
 # Columns added after the first deploy. create_all() only creates missing tables, so existing databases get
 # these with ALTER TABLE (works on SQLite and Postgres). Add new columns here, never rename or drop.
 _ADDED_COLUMNS = {
-    "users": [("is_admin", "BOOLEAN NOT NULL DEFAULT FALSE")],
+    "users": [("is_admin", "BOOLEAN NOT NULL DEFAULT FALSE"), ("username", "VARCHAR(40)"), ("password_hash", "TEXT")],
     "invites": [("created_by", "INTEGER")],
 }
+# Indexes for added columns (NULLs never collide in a unique index, on SQLite or Postgres).
+_ADDED_INDEXES = ["CREATE UNIQUE INDEX IF NOT EXISTS ix_users_username ON users (username)"]
 
 
 def _add_missing_columns(engine: Engine) -> None:
@@ -47,3 +49,5 @@ def _add_missing_columns(engine: Engine) -> None:
             for name, ddl in cols:
                 if name not in have:
                     conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+        for ddl in _ADDED_INDEXES:
+            conn.execute(text(ddl))

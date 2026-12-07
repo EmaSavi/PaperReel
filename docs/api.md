@@ -36,21 +36,30 @@ production via `DATABASE_URL`. Tables are created at startup (no migration tool 
 | Method | Path | Auth | Body → Response |
 |---|---|---|---|
 | GET | `/api/health` | – | `{ok: true, version}` |
-| POST | `/api/auth/redeem` | – | `{invite_code, name, device_name?}` → `{token, login_code, user: {id, name}}` |
-| POST | `/api/auth/login` | – | `{login_code, device_name?}` → `{token, user}` |
+| POST | `/api/auth/redeem` | – | `{invite_code, username?, password?, name?, device_name?}` → `{token, login_code, user: {id, name, username, is_admin}}` (name defaults to the username; 409 if the username is taken) |
+| POST | `/api/auth/password` | – | `{username, password, device_name?}` → `{token, user}`; 401 "Wrong username or password" |
+| POST | `/api/auth/login` | – | `{login_code, device_name?}` → `{token, user}` (the login code is the recovery code) |
 | POST | `/api/auth/logout` | bearer | → 204 (revokes this token) |
-| GET | `/api/me` | bearer | → `{user: {id, name, created_at}, login_code, devices: [{id, name, created_at, last_seen_at, current}]}` |
+| GET | `/api/me` | bearer | → `{user: {id, name, created_at, is_admin, username, has_password}, login_code, devices: [{id, name, created_at, last_seen_at, current}]}` |
 | POST | `/api/me/login-code/rotate` | bearer | → `{login_code}` (old code stops working; tokens stay valid) |
 | DELETE | `/api/me/devices/{id}` | bearer | → 204 |
+| POST | `/api/me/credentials` | bearer (rate limited) | `{username, password, current_password?}` → `{username, has_password}`; `current_password` required (403 if wrong) once a password exists; 409 username taken |
 | POST | `/api/sync` | bearer | see below |
 | POST | `/api/admin/invites` | `X-Admin-Token` | `{count: 1..50, note?, expires_days?}` → `{codes: [..]}` |
-| GET | `/api/admin/users` | `X-Admin-Token` | → list of users with counts |
+| GET | `/api/admin/users` | `X-Admin-Token` | → list of users: `{id, name, username, is_admin, has_password, created_at, last_seen_at, devices, device_list, saved, records, invited_by}` |
+| DELETE | `/api/admin/users/{id}` | `X-Admin-Token` | → 204 (deletes the user, its devices and synced data) |
 | POST | `/api/admin/admins` | `X-Admin-Token` | `{invite_code? | user_id?, admin=true}` → `{id, name, is_admin}` (user picked by the invite they redeemed) |
 | POST | `/api/me/invites` | Bearer, admin user | `{count: 1..10, note?, expires_days?}` → `{codes, invites}`; 403 if not admin |
+| GET | `/api/me/admin/users` | Bearer, admin user | → `{users: [...same as /api/admin/users, plus me]}` |
+| DELETE | `/api/me/admin/users/{id}` | Bearer, admin user | → 204; 400 for your own account |
 | GET | `/api/me/invites` | Bearer, admin user | → `{invites: [{id, note, created_at, expires_at, used_at, used_by, status}]}` (codes are never shown again) |
 | GET | `/api/img?u=<url-encoded>` | – | proxied image (see below) |
 
+Usernames: 3-30 of `a-z 0-9 . _ -` (stored lower case, not starting with a symbol). Passwords: 8-128 characters,
+hashed with scrypt.
+
 Errors: JSON `{detail}` with 400 (bad input, including schema validation; never 422), 401 (bad/missing token or code),
+403 (not an admin, wrong current password), 409 (username taken),
 404 (unknown invite code, unknown device, or admin routes while `ADMIN_TOKEN` is unset), 410 (invite used/expired),
 413 (sync body > 5 MB), 429 (rate limited, `Retry-After: 60`), 502 (image proxy upstream failure).
 

@@ -44,7 +44,9 @@ if ($MakeAdmin) {
   return
 }
 if ($Users) {
-  Invoke-RestMethod -Method Get -Uri "$base/admin/users" -Headers $headers -TimeoutSec 120 | Format-Table -AutoSize
+  Invoke-RestMethod -Method Get -Uri "$base/admin/users" -Headers $headers -TimeoutSec 120 |
+    Select-Object id, name, username, is_admin, has_password, created_at, last_seen_at, devices, saved, invited_by |
+    Format-Table -AutoSize
   return
 }
 $body = @{ count = $Count; expires_days = $ExpiresDays }

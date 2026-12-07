@@ -8,7 +8,7 @@ export const appUrl = (): string => `${window.location.origin}${window.location.
 
 /** The message sent with an invite (share sheet or clipboard). */
 export function inviteMessage(code: string, url: string = appUrl()): string {
-  return `Join me on PaperReels, a feed of new chemistry papers.\n1. Open ${url}\n2. Filters → Account → I have an invite code\n3. Enter ${code} and your name.\nThe code works once.`;
+  return `Join me on PaperReels, a feed of new chemistry papers.\n1. Open ${url}\n2. Filters → Account → I have an invite code\n3. Enter ${code}, then choose a username and a password.\nThe code works once.`;
 }
 
 const STATUS: Record<InviteInfo['status'], string> = { open: 'Not used yet', used: 'Used', expired: 'Expired' };

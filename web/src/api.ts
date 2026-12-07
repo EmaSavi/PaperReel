@@ -38,7 +38,7 @@ export const isInviteCodeComplete = (input: string): boolean => normalizeInviteC
 
 // ---- errors ----------------------------------------------------------------
 
-export type ApiErrorKind = 'network' | 'unauthorized' | 'forbidden' | 'bad_request' | 'not_found' | 'gone' | 'rate_limited' | 'server';
+export type ApiErrorKind = 'network' | 'unauthorized' | 'forbidden' | 'bad_request' | 'not_found' | 'conflict' | 'gone' | 'rate_limited' | 'server';
 
 export class ApiError extends Error {
   constructor(
@@ -52,9 +52,23 @@ export class ApiError extends Error {
 }
 
 const kindOf = (status: number): ApiErrorKind =>
-  status === 401 ? 'unauthorized' : status === 403 ? 'forbidden' : status === 400 || status === 422 ? 'bad_request' : status === 404 ? 'not_found' : status === 410 ? 'gone' : status === 429 ? 'rate_limited' : 'server';
+  status === 401 ? 'unauthorized' : status === 403 ? 'forbidden' : status === 400 || status === 422 ? 'bad_request' : status === 404 ? 'not_found' : status === 409 ? 'conflict' : status === 410 ? 'gone' : status === 429 ? 'rate_limited' : 'server';
 
-export type ErrorContext = 'redeem' | 'login' | 'generic';
+export type ErrorContext = 'redeem' | 'login' | 'password' | 'credentials' | 'generic';
+
+export const USERNAME_RE = /^[a-z0-9][a-z0-9._-]{2,29}$/;
+export const PASSWORD_MIN = 8;
+/** Same rule as the server: trimmed, lower case, 3-30 of a-z 0-9 . _ - (not starting with a symbol). */
+export const normalizeUsername = (s: string): string => s.trim().toLowerCase();
+export const isUsernameValid = (s: string): boolean => USERNAME_RE.test(normalizeUsername(s));
+/** Hint under the username field, or null when it is fine (or still empty). */
+export function usernameProblem(s: string): string | null {
+  const u = normalizeUsername(s);
+  if (!u || USERNAME_RE.test(u)) return null;
+  if (u.length < 3) return 'At least 3 characters.';
+  if (u.length > 30) return 'At most 30 characters.';
+  return 'Use only letters, digits, dots, dashes or underscores, starting with a letter or digit.';
+}
 
 /** Plain-language message for the account sheet. */
 export function friendlyError(e: unknown, ctx: ErrorContext = 'generic'): string {
@@ -62,15 +76,19 @@ export function friendlyError(e: unknown, ctx: ErrorContext = 'generic'): string
   switch (e.kind) {
     case 'network':
       return "Can't reach the server right now. You're offline, or the server is down. Your papers still work.";
+    case 'conflict':
+      return 'That username is taken. Try another one.';
     case 'unauthorized':
+      if (ctx === 'password') return "Username or password doesn't match. Check them and try again.";
       return ctx === 'login' ? "That login code doesn't match. Check it and try again." : ctx === 'redeem' ? "That invite code isn't valid." : 'Your session has ended. Please log in again.';
     case 'forbidden':
-      return "Your account can't do that.";
+      return ctx === 'credentials' ? 'Your current password is wrong.' : "Your account can't do that.";
     case 'gone':
       return 'That invite code was already used or has expired. Ask for a new one.';
     case 'rate_limited':
       return 'Too many attempts. Wait a minute and try again.';
     case 'bad_request':
+      if (/^(Username|Password):/.test(e.detail)) return `${e.detail}.`;
       return ctx === 'redeem' ? 'Check the invite code and the name, then try again.' : 'Please check what you entered and try again.';
     case 'not_found':
       return 'The server could not find that.';
@@ -86,6 +104,9 @@ export interface ApiUser {
   name: string;
   /** Can create invite codes from the app. */
   is_admin?: boolean;
+  username?: string | null;
+  /** False for accounts made before passwords: the app asks them to set one. */
+  has_password?: boolean;
 }
 export interface AuthResult {
   token: string;
@@ -115,6 +136,24 @@ export interface InviteInfo {
   used_by: string | null;
   status: InviteStatus;
 }
+/** An account as an admin sees it. */
+export interface AdminUser {
+  id: number;
+  name: string;
+  username: string | null;
+  is_admin: boolean;
+  has_password: boolean;
+  created_at: string | null;
+  /** Latest activity on any of its devices; null when signed out everywhere. */
+  last_seen_at: string | null;
+  devices: number;
+  device_list: { name: string; last_seen_at: string | null }[];
+  saved: number;
+  /** Who invited them from the app; null when the invite came from the admin token. */
+  invited_by: string | null;
+  /** The admin looking at the list. */
+  me: boolean;
+}
 export interface ApiRecord {
   kind: string;
   key: string;
@@ -130,8 +169,13 @@ export interface SyncResponse {
 }
 
 export interface ApiClient {
-  redeem(inviteCode: string, name: string, deviceName?: string): Promise<AuthResult>;
+  /** New account. `creds` sets the username + password (the name defaults to the username). */
+  redeem(inviteCode: string, name: string, deviceName?: string, creds?: { username: string; password: string }): Promise<AuthResult>;
+  /** Log in with the personal (recovery) code. */
   login(loginCode: string, deviceName?: string): Promise<AuthResult>;
+  passwordLogin(username: string, password: string, deviceName?: string): Promise<AuthResult>;
+  /** Set (or change: then `current` is required) the username and password. */
+  setCredentials(token: string, username: string, password: string, current?: string): Promise<{ username: string; has_password: boolean }>;
   logout(token: string): Promise<void>;
   me(token: string): Promise<MeResult>;
   rotateCode(token: string): Promise<string>;
@@ -140,6 +184,9 @@ export interface ApiClient {
   /** Admins only: new invite codes (shown once) plus the updated list of invites they created. */
   createInvites(token: string, count: number, note?: string): Promise<{ codes: string[]; invites: InviteInfo[] }>;
   listInvites(token: string): Promise<InviteInfo[]>;
+  /** Admins only. */
+  listUsers(token: string): Promise<AdminUser[]>;
+  deleteUser(token: string, id: number): Promise<void>;
 }
 
 export function createApiClient(base: string = API_BASE, fetchFn: FetchLike = (i, init) => fetch(i, init)): ApiClient {
@@ -177,8 +224,19 @@ export function createApiClient(base: string = API_BASE, fetchFn: FetchLike = (i
   }
   const deviceName = (n?: string) => (n ? { device_name: n } : {});
   return {
-    redeem: (invite_code, name, dn) => call('POST', 'auth/redeem', { body: { invite_code: normalizeInviteCode(invite_code), name: name.trim(), ...deviceName(dn) } }),
+    redeem: (invite_code, name, dn, creds) =>
+      call('POST', 'auth/redeem', {
+        body: {
+          invite_code: normalizeInviteCode(invite_code),
+          ...(name.trim() ? { name: name.trim() } : {}),
+          ...(creds ? { username: normalizeUsername(creds.username), password: creds.password } : {}),
+          ...deviceName(dn),
+        },
+      }),
     login: (login_code, dn) => call('POST', 'auth/login', { body: { login_code: normalizeLoginCode(login_code), ...deviceName(dn) } }),
+    passwordLogin: (username, password, dn) => call('POST', 'auth/password', { body: { username: normalizeUsername(username), password, ...deviceName(dn) } }),
+    setCredentials: (token, username, password, current) =>
+      call('POST', 'me/credentials', { token, body: { username: normalizeUsername(username), password, ...(current ? { current_password: current } : {}) } }),
     logout: (token) => call('POST', 'auth/logout', { token, empty: true }),
     me: (token) => call('GET', 'me', { token }),
     async rotateCode(token) {
@@ -194,6 +252,11 @@ export function createApiClient(base: string = API_BASE, fetchFn: FetchLike = (i
       const r = await call<{ invites?: InviteInfo[] }>('GET', 'me/invites', { token });
       return Array.isArray(r?.invites) ? r.invites : [];
     },
+    async listUsers(token) {
+      const r = await call<{ users?: AdminUser[] }>('GET', 'me/admin/users', { token });
+      return Array.isArray(r?.users) ? r.users : [];
+    },
+    deleteUser: (token, id) => call('DELETE', `me/admin/users/${encodeURIComponent(String(id))}`, { token, empty: true }),
     async sync(token, cursor, changes) {
       const r = await call<Partial<SyncResponse>>('POST', 'sync', { token, body: { cursor, changes } });
       if (!r || typeof r.cursor !== 'number' || !Array.isArray(r.changes)) throw new ApiError('server', 200, 'malformed sync response');

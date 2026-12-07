@@ -27,15 +27,47 @@ def create_invites(db: Session, secret: str, count: int, note: str | None = None
 
 
 def list_users(db: Session) -> list[dict]:
+    """Every account with its last access (latest device activity), devices, saved papers and who invited it."""
+    users = db.query(User).order_by(User.id).all()
+    names = {u.id: u.name for u in users}
+    invited = {i.used_by: i.created_by for i in db.query(Invite).filter(Invite.used_by.isnot(None))}
+    saved = dict(
+        db.query(Record.user_id, func.count(Record.key))
+        .filter(Record.kind == "saved", Record.deleted.is_(False)).group_by(Record.user_id).all()
+    )
+    records = dict(
+        db.query(Record.user_id, func.count(Record.key)).filter(Record.deleted.is_(False)).group_by(Record.user_id).all()
+    )
+    devices: dict[int, list[Device]] = {}
+    for d in db.query(Device).order_by(Device.last_seen_at.desc()):
+        devices.setdefault(d.user_id, []).append(d)
     out = []
-    for u in db.query(User).order_by(User.id):
-        devs = db.query(func.count(Device.id), func.max(Device.last_seen_at)).filter(Device.user_id == u.id).one()
-        recs = db.query(func.count(Record.key)).filter(Record.user_id == u.id, Record.deleted.is_(False)).scalar()
-        out.append(
-            {"id": u.id, "name": u.name, "is_admin": bool(u.is_admin), "created_at": iso(u.created_at),
-             "devices": devs[0], "last_seen_at": iso(devs[1]), "records": recs}
-        )
+    for u in users:
+        devs = devices.get(u.id, [])
+        by = invited.get(u.id, "none")
+        out.append({
+            "id": u.id, "name": u.name, "username": u.username, "is_admin": bool(u.is_admin),
+            "has_password": u.password_hash is not None, "created_at": iso(u.created_at),
+            "last_seen_at": iso(devs[0].last_seen_at) if devs else None,
+            "devices": len(devs),
+            "device_list": [{"name": d.name, "last_seen_at": iso(d.last_seen_at)} for d in devs],
+            "saved": saved.get(u.id, 0), "records": records.get(u.id, 0),
+            # None: invited with the admin token; a name: invited from the app by that user.
+            "invited_by": None if by in (None, "none") else names.get(by, "deleted account"),
+        })
     return out
+
+
+def delete_user(db: Session, user_id: int) -> bool:
+    """Delete an account with its devices (signed out everywhere) and synced data. Invites it created stay valid."""
+    user = db.get(User, user_id)
+    if user is None:
+        return False
+    db.query(Record).filter(Record.user_id == user_id).delete()
+    db.query(Device).filter(Device.user_id == user_id).delete()
+    db.delete(user)
+    db.commit()
+    return True
 
 
 def invite_status(inv: Invite, now=None) -> str:

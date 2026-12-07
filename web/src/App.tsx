@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { PaperActions } from './actions';
 import { AccountSheet } from './components/AccountSheet';
 import { PullIndicator, type PullHandle } from './components/PullIndicator';
+import { usePasswordPrompt } from './passwordPrompt';
 import { registerServiceWorker } from './pwa';
 import { syncController } from './sync';
 import { AbstractSheet } from './components/AbstractSheet';
@@ -199,6 +200,7 @@ function AppInner() {
     setAccountOpen(true);
   }, []);
   const closeAccount = useCallback(() => setAccountOpen(false), []);
+  usePasswordPrompt(openAccount);
   const closeAbstract = useCallback(() => setAbstractOpen(false), []);
 
   // Keyboard: arrows / j,k move; S save; X not interested; C copy DOI; O open DOI; Space/Enter abstract; Esc closes.

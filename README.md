@@ -53,10 +53,14 @@ uv run python -m app.admin invite --count 5 --note friends
 uv run python -m app.admin users
 ```
 
-In the app: Filters → Account → *I have an invite code* (code + display name). The app then shows a
-personal login code once: save it, it is how you log in on your other devices
-(*Log in with my personal code*). Codes ignore case, spaces and dashes. The Account sheet lists your
-devices (remove a lost one), can rotate the code, and logs out (keeping or clearing local data).
+In the app: Filters → Account → *I have an invite code* (code + username + password). On other devices:
+*Log in* with username and password. The app also shows a personal recovery code once: with it you can
+log in if you forget the password (*Use your personal code*). Codes ignore case, spaces and dashes.
+Accounts made before passwords existed are asked to set a username and password (the Account sheet
+opens by itself once per session). The Account sheet shows your username (change it or the password,
+with the current password), lists your devices (remove a lost one), can rotate the recovery code, and
+logs out (keeping or clearing local data). Admins also see every account (last access, devices, saved
+papers, who invited them) and can delete one.
 
 Sync: saved papers, not-interested, seen, named feeds, active feed and settings. It runs at start,
 when the app comes back to the foreground, ~3 s after a change, every 5 min and on *Sync now*;

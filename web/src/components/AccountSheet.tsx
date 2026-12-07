@@ -1,19 +1,23 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { accountStore, deviceLabel, useAccount } from '../account';
-import { ApiError, apiClient, apiReachable, friendlyError, isInviteCodeComplete, isLoginCodeComplete, normalizeInviteCode, normalizeLoginCode, type Device, type MeResult } from '../api';
+import { ApiError, PASSWORD_MIN, apiClient, apiReachable, friendlyError, isInviteCodeComplete, isLoginCodeComplete, isUsernameValid, normalizeInviteCode, normalizeLoginCode, usernameProblem, type Device, type MeResult } from '../api';
 import { copyText } from '../download';
 import { clearLocalData, syncController, useSyncStatus } from '../sync';
 import { useToast } from '../toast';
 import { userStore } from '../userdata';
+import { CredentialsCard, passwordProblem } from './CredentialsCard';
 import { InvitesPanel } from './InvitesPanel';
+import { PasswordField, UsernameField } from './PasswordField';
 import { Sheet } from './Sheet';
+import { UsersPanel } from './UsersPanel';
 
 interface Props {
   open: boolean;
   onClose: () => void;
 }
 
-type Mode = 'home' | 'invite' | 'login';
+/** login = username + password; code = the personal (recovery) code. */
+type Mode = 'home' | 'invite' | 'login' | 'code';
 
 /** "just now", "5 min ago", "3 h ago", "2 d ago". */
 export function ago(iso: string | null | undefined, now: Date = new Date()): string {
@@ -45,7 +49,8 @@ export function AccountSheet({ open, onClose }: Props) {
   const sync = useSyncStatus();
   const [mode, setMode] = useState<Mode>('home');
   const [invite, setInvite] = useState('');
-  const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [loginCode, setLoginCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,6 +74,13 @@ export function AccountSheet({ open, onClose }: Props) {
     setMeError(null);
     try {
       const r = await apiClient.me(token);
+      const u = r.user;
+      accountStore().updateUser({
+        name: u.name,
+        ...(u.username !== undefined ? { username: u.username } : {}),
+        ...(typeof u.has_password === 'boolean' ? { has_password: u.has_password } : {}),
+        ...(typeof u.is_admin === 'boolean' ? { is_admin: u.is_admin } : {}),
+      });
       if (alive.current) setMe(r);
     } catch (e) {
       if (!alive.current) return;
@@ -108,11 +120,12 @@ export function AccountSheet({ open, onClose }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const r = await apiClient.redeem(invite, name, deviceLabel());
+      const r = await apiClient.redeem(invite, '', deviceLabel(), { username, password });
       setFresh(r.login_code ?? null);
-      accountStore().signIn({ token: r.token, user: r.user, device_name: deviceLabel() });
+      accountStore().signIn({ token: r.token, user: { has_password: true, ...r.user }, device_name: deviceLabel() });
       setInvite('');
-      setName('');
+      setUsername('');
+      setPassword('');
     } catch (err) {
       setError(friendlyError(err, 'redeem'));
     } finally {
@@ -126,12 +139,14 @@ export function AccountSheet({ open, onClose }: Props) {
     setBusy(true);
     setError(null);
     try {
-      const r = await apiClient.login(loginCode, deviceLabel());
+      const r = mode === 'code' ? await apiClient.login(loginCode, deviceLabel()) : await apiClient.passwordLogin(username, password, deviceLabel());
       setFresh(null);
-      accountStore().signIn({ token: r.token, user: r.user, device_name: deviceLabel() });
+      accountStore().signIn({ token: r.token, user: mode === 'code' ? r.user : { has_password: true, ...r.user }, device_name: deviceLabel() });
       setLoginCode('');
+      setUsername('');
+      setPassword('');
     } catch (err) {
-      setError(friendlyError(err, 'login'));
+      setError(friendlyError(err, mode === 'code' ? 'login' : 'password'));
     } finally {
       if (alive.current) setBusy(false);
     }
@@ -227,7 +242,7 @@ export function AccountSheet({ open, onClose }: Props) {
                     I have an invite code
                   </button>
                   <button type="button" className="btn" onClick={() => (setMode('login'), setError(null), accountStore().clearNotice())}>
-                    Log in with my personal code
+                    Log in
                   </button>
                 </div>
                 {reachable === false && <p className="sheet__hint">The sync server can't be reached right now. You can still use PaperReels as usual.</p>}
@@ -250,17 +265,15 @@ export function AccountSheet({ open, onClose }: Props) {
                     aria-label="Invite code"
                   />
                 </label>
-                <label className="acct-field">
-                  <span>Your name</span>
-                  <input className="text-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} autoComplete="nickname" placeholder="How you'd like to appear" aria-label="Display name" />
-                </label>
+                <UsernameField value={username} onChange={setUsername} hint={usernameProblem(username) ?? 'Your friends see this name.'} />
+                <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="new-password" hint={passwordProblem(password) ?? `At least ${PASSWORD_MIN} characters.`} />
                 {error && (
                   <p className="acct-error" role="alert">
                     {error}
                   </p>
                 )}
                 <div className="acct-actions">
-                  <button type="submit" className="btn btn--primary" disabled={busy || !isInviteCodeComplete(invite) || !name.trim()}>
+                  <button type="submit" className="btn btn--primary" disabled={busy || !isInviteCodeComplete(invite) || !isUsernameValid(username) || password.length < PASSWORD_MIN}>
                     {busy ? 'Creating…' : 'Create account'}
                   </button>
                   <button type="button" className="btn" onClick={() => (setMode('home'), setError(null))}>
@@ -270,6 +283,28 @@ export function AccountSheet({ open, onClose }: Props) {
               </form>
             )}
             {mode === 'login' && (
+              <form onSubmit={submitLogin} className="acct-form">
+                <UsernameField value={username} onChange={setUsername} />
+                <PasswordField label="Password" value={password} onChange={setPassword} autoComplete="current-password" />
+                {error && (
+                  <p className="acct-error" role="alert">
+                    {error}
+                  </p>
+                )}
+                <div className="acct-actions">
+                  <button type="submit" className="btn btn--primary" disabled={busy || !username.trim() || !password}>
+                    {busy ? 'Logging in…' : 'Log in'}
+                  </button>
+                  <button type="button" className="btn" onClick={() => (setMode('home'), setError(null))}>
+                    Back
+                  </button>
+                </div>
+                <button type="button" className="linkbtn acct-switch" onClick={() => (setMode('code'), setError(null))}>
+                  No password yet, or forgot it? Use your personal code
+                </button>
+              </form>
+            )}
+            {mode === 'code' && (
               <form onSubmit={submitLogin} className="acct-form">
                 <label className="acct-field">
                   <span>Personal login code</span>
@@ -285,7 +320,7 @@ export function AccountSheet({ open, onClose }: Props) {
                     aria-label="Personal login code"
                   />
                 </label>
-                <p className="sheet__hint">Capital letters, spaces and dashes don't matter.</p>
+                <p className="sheet__hint">The code you got when you joined (Account → Recovery code on a signed-in device). Capital letters, spaces and dashes don't matter.</p>
                 {error && (
                   <p className="acct-error" role="alert">
                     {error}
@@ -295,7 +330,7 @@ export function AccountSheet({ open, onClose }: Props) {
                   <button type="submit" className="btn btn--primary" disabled={busy || !isLoginCodeComplete(loginCode)}>
                     {busy ? 'Logging in…' : 'Log in'}
                   </button>
-                  <button type="button" className="btn" onClick={() => (setMode('home'), setError(null))}>
+                  <button type="button" className="btn" onClick={() => (setMode('login'), setError(null))}>
                     Back
                   </button>
                 </div>
@@ -316,9 +351,27 @@ export function AccountSheet({ open, onClose }: Props) {
               </p>
             </div>
 
+            {me && token && (
+              <CredentialsCard
+                key={`${account.user.id}:${me.user.has_password ? 1 : 0}`}
+                token={token}
+                name={me.user.name}
+                username={me.user.username ?? null}
+                hasPassword={me.user.has_password !== false}
+                onSaved={(u) => setMe((m) => (m ? { ...m, user: { ...m.user, username: u, has_password: true } } : m))}
+              />
+            )}
+
             {code && (
               <section className={`acct-codecard${fresh ? ' is-fresh' : ''}`}>
-                {fresh ? <h3 className="acct-codecard__title">Save this code. It's how you log in on your other devices.</h3> : <h3 className="sheet__label">Your login code</h3>}
+                {fresh ? (
+                  <h3 className="acct-codecard__title">Save this recovery code. With it you can log in if you forget your password.</h3>
+                ) : (
+                  <>
+                    <h3 className="sheet__label">Recovery code</h3>
+                    <p className="sheet__hint acct-codecard__text">Logs you in if you forget your password. Keep it private.</p>
+                  </>
+                )}
                 <CodeBox code={code} onCopy={() => void copy(code, 'Code')} />
                 {fresh && (
                   <button type="button" className="linkbtn" onClick={() => setFresh(null)}>
@@ -346,6 +399,7 @@ export function AccountSheet({ open, onClose }: Props) {
             )}
 
             {me?.user.is_admin && token && <InvitesPanel token={token} />}
+            {me?.user.is_admin && token && <UsersPanel key={`${me.user.username ?? ''}:${me.user.has_password ? 1 : 0}`} token={token} />}
 
             <h3 className="sheet__label">Devices</h3>
             {me ? (

@@ -100,3 +100,36 @@ class RateLimiter:
                 for k in [k for k, v in self._hits.items() if not v or now - v[-1] >= self.window]:
                     del self._hits[k]
             return True
+
+
+# ---- usernames & passwords -------------------------------------------------------------------------------------
+
+USERNAME_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{2,29}$")
+PASSWORD_MIN, PASSWORD_MAX = 8, 128
+_SCRYPT = {"n": 2**14, "r": 8, "p": 1}  # ~16 MB, ~50 ms: fine for a small free instance
+
+
+def normalize_username(raw: str) -> str | None:
+    """Case-insensitive usernames: 3-30 of a-z 0-9 . _ - (starting with a letter or digit)."""
+    u = (raw or "").strip().lower()
+    return u if USERNAME_RE.match(u) else None
+
+
+def hash_password(password: str) -> str:
+    salt = secrets.token_bytes(16)
+    dk = hashlib.scrypt(password.encode(), salt=salt, dklen=32, **_SCRYPT)
+    return "scrypt${n}${r}${p}$".format(**_SCRYPT) + base64.b64encode(salt).decode() + "$" + base64.b64encode(dk).decode()
+
+
+def verify_password(password: str, stored: str | None) -> bool:
+    """Constant work whether or not the user exists (pass stored=None for an unknown user)."""
+    try:
+        if stored:
+            _, n, r, p, salt_b64, dk_b64 = stored.split("$")
+            salt, want, params = base64.b64decode(salt_b64), base64.b64decode(dk_b64), {"n": int(n), "r": int(r), "p": int(p)}
+        else:
+            salt, want, params = b"\0" * 16, b"\0" * 32, _SCRYPT
+        got = hashlib.scrypt(password.encode(), salt=salt, dklen=len(want), **params)
+        return bool(stored) and hmac.compare_digest(got, want)
+    except (ValueError, TypeError):
+        return False
