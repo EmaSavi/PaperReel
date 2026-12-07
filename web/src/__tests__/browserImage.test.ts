@@ -12,8 +12,9 @@ describe('browser-only images', () => {
     expect(cardImage({ doi: '10.15227/orgsyn.103.0603', journal: 'orgsyn', toc_image_url: null })).toEqual({
       url: 'https://www.orgsyn.org/content/figures/v103p0603-1.gif',
       proxy: false,
+      light: true,
     });
-    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: 'https://pubs.acs.org/a.gif' })).toEqual({ url: 'https://pubs.acs.org/a.gif', proxy: true });
-    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: null })).toEqual({ url: null, proxy: false });
+    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: 'https://pubs.acs.org/a.gif' })).toEqual({ url: 'https://pubs.acs.org/a.gif', proxy: true, light: false });
+    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: null })).toEqual({ url: null, proxy: false, light: false });
   });
 });

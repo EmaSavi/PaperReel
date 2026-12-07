@@ -13,9 +13,12 @@ export function orgsynFigureUrl(doi: string): string | null {
   return `https://www.orgsyn.org/content/figures/v${m[1].padStart(3, '0')}p${m[2].padStart(4, '0')}-1.gif`;
 }
 
-/** Image for a card: the pipeline's graphical abstract (proxy fallback allowed) or a browser-only one. */
-export function cardImage(p: { doi: string; journal: string; toc_image_url: string | null }): { url: string | null; proxy: boolean } {
-  if (p.toc_image_url) return { url: p.toc_image_url, proxy: true };
-  if (p.journal === 'orgsyn') return { url: orgsynFigureUrl(p.doi), proxy: false };
-  return { url: null, proxy: false };
+/**
+ * Image for a card: the pipeline's graphical abstract (proxy fallback allowed) or a browser-only one.
+ * `light`: black line drawing on a transparent background, shown on white (Org. Synth. GIFs).
+ */
+export function cardImage(p: { doi: string; journal: string; toc_image_url: string | null }): { url: string | null; proxy: boolean; light: boolean } {
+  if (p.toc_image_url) return { url: p.toc_image_url, proxy: true, light: false };
+  if (p.journal === 'orgsyn') return { url: orgsynFigureUrl(p.doi), proxy: false, light: true };
+  return { url: null, proxy: false, light: false };
 }

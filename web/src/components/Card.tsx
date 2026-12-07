@@ -44,7 +44,8 @@ interface Burst {
 function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, actions, onOpenAbstract, onLeave, onLeft, onSeen }: Props) {
   const abbrev = journal?.abbrev ?? paper.journal;
   const accent = journal?.accent;
-  const toc = useTocImage(cardImage(paper).url, { proxy: cardImage(paper).proxy });
+  const img = cardImage(paper);
+  const toc = useTocImage(img.url, { proxy: img.proxy });
   const [loaded, setLoaded] = useState(false);
   const [bursts, setBursts] = useState<Burst[]>([]);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -197,7 +198,7 @@ function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, ac
       onPointerCancel={(e) => finish(e, true)}
     >
       <div className="card__art">
-        <div className={`card__frame${fallback ? ' card__frame--fallback' : ''}`}>
+        <div className={`card__frame${fallback ? ' card__frame--fallback' : img.light && loaded ? ' card__frame--light' : ''}`}>
           {toc.src && !fallback && (
             <img
               ref={imgRef}

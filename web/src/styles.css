@@ -1822,3 +1822,15 @@ html[data-modal] {
 .users__device {
   color: var(--text-2);
 }
+
+/* black line drawings on transparent backgrounds (Org. Synth. schemes) */
+.card__frame--light {
+  background: #fff;
+}
+.card__frame--light .card__img {
+  padding: 10px;
+  box-sizing: border-box;
+}
+.saved__thumb--light {
+  background: #fff;
+}

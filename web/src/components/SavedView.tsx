@@ -21,10 +21,12 @@ interface Props {
 }
 
 function Thumb({ paper, accent }: { paper: Paper; accent: string | undefined }) {
-  const toc = useTocImage(cardImage(paper).url, { proxy: cardImage(paper).proxy });
+  const img = cardImage(paper);
+  const toc = useTocImage(img.url, { proxy: img.proxy });
+  const [loaded, setLoaded] = useState(false);
   return (
-    <span className="saved__thumb" style={accentStyle(accent)}>
-      {toc.src && !toc.failed && <img src={toc.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={toc.onError} />}
+    <span className={`saved__thumb${img.light && loaded && !toc.failed ? ' saved__thumb--light' : ''}`} style={accentStyle(accent)}>
+      {toc.src && !toc.failed && <img src={toc.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onLoad={() => setLoaded(true)} onError={toc.onError} />}
     </span>
   );
 }
