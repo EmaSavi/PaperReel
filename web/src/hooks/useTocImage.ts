@@ -4,8 +4,9 @@ import { apiReachable, imgProxyUrl } from '../api';
 /**
  * Graphical-abstract source with a one-shot proxy fallback: the direct (no-referrer) URL first; if it
  * fails and the API answers a cheap health check, retry once via `${API}/img?u=…`; then give up (`failed`).
+ * `proxy: false` (browser-only images, see browserImage.ts): no proxy retry, straight to the fallback card.
  */
-export function useTocImage(url: string | null): { src: string | null; failed: boolean; onError: () => void } {
+export function useTocImage(url: string | null, { proxy = true }: { proxy?: boolean } = {}): { src: string | null; failed: boolean; onError: () => void } {
   const [via, setVia] = useState<'direct' | 'proxy'>('direct');
   const [failed, setFailed] = useState(!url);
   const alive = useRef(true);
@@ -17,7 +18,7 @@ export function useTocImage(url: string | null): { src: string | null; failed: b
   }, []);
 
   const onError = useCallback(() => {
-    if (via === 'proxy' || !url || !imgProxyUrl(url)) {
+    if (via === 'proxy' || !proxy || !url || !imgProxyUrl(url)) {
       setFailed(true);
       return;
     }
@@ -26,7 +27,7 @@ export function useTocImage(url: string | null): { src: string | null; failed: b
       if (ok) setVia('proxy');
       else setFailed(true);
     });
-  }, [via, url]);
+  }, [via, url, proxy]);
 
   const src = !url ? null : via === 'proxy' ? (imgProxyUrl(url) ?? url) : url;
   return { src, failed: failed || !url, onError };

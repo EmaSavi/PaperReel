@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { cardImage } from '../browserImage';
 import { useTocImage } from '../hooks/useTocImage';
 import type { PaperActions } from '../actions';
 import { downloadText } from '../download';
@@ -20,7 +21,7 @@ interface Props {
 }
 
 function Thumb({ paper, accent }: { paper: Paper; accent: string | undefined }) {
-  const toc = useTocImage(paper.toc_image_url);
+  const toc = useTocImage(cardImage(paper).url, { proxy: cardImage(paper).proxy });
   return (
     <span className="saved__thumb" style={accentStyle(accent)}>
       {toc.src && !toc.failed && <img src={toc.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" draggable={false} onError={toc.onError} />}

@@ -1,6 +1,7 @@
 import { memo, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import type { PaperActions } from '../actions';
 import { haptic } from '../download';
+import { cardImage } from '../browserImage';
 import { useTocImage } from '../hooks/useTocImage';
 import { cardChips, formatAuthors, relativeDate } from '../format';
 import type { JournalInfo, Paper } from '../types';
@@ -43,7 +44,7 @@ interface Burst {
 function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, actions, onOpenAbstract, onLeave, onLeft, onSeen }: Props) {
   const abbrev = journal?.abbrev ?? paper.journal;
   const accent = journal?.accent;
-  const toc = useTocImage(paper.toc_image_url);
+  const toc = useTocImage(cardImage(paper).url, { proxy: cardImage(paper).proxy });
   const [loaded, setLoaded] = useState(false);
   const [bursts, setBursts] = useState<Burst[]>([]);
   const imgRef = useRef<HTMLImageElement>(null);
