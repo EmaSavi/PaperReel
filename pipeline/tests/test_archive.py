@@ -46,8 +46,11 @@ def test_backfill_queue():
     by_id = {"jacs": J("jacs"), "orgsyn": J("orgsyn", archive_days=1095), "joc": J("joc")}
     existing = {"a": paper("a", "jacs", "2026-12-01"), "b": paper("b", "joc", "2026-12-01")}
     ids = ["jacs", "orgsyn", "joc"]
-    # nothing recorded: every journal, the one without papers first
+    # nothing recorded: every journal, the longest missing stretch first (orgsyn: 3 years, no papers)
     assert backfill_queue(ids, by_id, {}, existing, 90, NOW) == ["orgsyn", "jacs", "joc"]
+    # orgsyn already has recent papers: its missing 3 years still come first
+    with_recent = {**existing, "c": paper("c", "orgsyn", "2026-11-24"), "d": paper("d", "jacs", "2026-09-20")}
+    assert backfill_queue(ids, by_id, {}, with_recent, 90, NOW) == ["orgsyn", "joc", "jacs"]
     done = {"jacs": "2026-09-08", "orgsyn": "2023-12-08", "joc": "2026-09-10"}  # joc: 2 days of drift is fine
     assert backfill_queue(ids, by_id, done, existing, 90, NOW) == []
     # archive made longer later: filled again

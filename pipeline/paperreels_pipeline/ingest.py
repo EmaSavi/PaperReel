@@ -370,8 +370,14 @@ def load_backfill(path) -> dict[str, str]:
 def backfill_queue(journal_ids: list[str], by_id: dict, backfilled: dict[str, str], existing: dict[str, dict],
                    retention: int, now: dt.datetime) -> list[str]:
     """Journals whose archive window was never discovered in full (new journals, a longer archive_days),
-    journals without any paper first."""
-    have = {p.get("journal") for p in existing.values()}
+    the ones missing the longest stretch of their archive first."""
+    earliest: dict[str, str] = {}
+    for p in existing.values():
+        jid, d = p.get("journal"), p.get("date") or ""
+        if jid and d and (jid not in earliest or d < earliest[jid]):
+            earliest[jid] = d
+    today = now.date().isoformat()
+    gap: dict[str, int] = {}
     out = []
     for jid in journal_ids:
         want = (now.date() - dt.timedelta(days=by_id[jid].retention(retention))).isoformat()
@@ -381,7 +387,8 @@ def backfill_queue(journal_ids: list[str], by_id: dict, backfilled: dict[str, st
             if done is not None and (dt.date.fromisoformat(done) - dt.date.fromisoformat(want)).days <= 2:
                 continue
             out.append(jid)
-    return sorted(out, key=lambda jid: (jid in have, journal_ids.index(jid)))
+            gap[jid] = (dt.date.fromisoformat(earliest.get(jid, today)) - dt.date.fromisoformat(want)).days
+    return sorted(out, key=lambda jid: (-gap[jid], journal_ids.index(jid)))
 
 
 def run(
