@@ -48,6 +48,8 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
+          # No dependency cache: on rebuild-only runs nothing is installed and saving it fails the job.
+          enable-cache: false
 
       - name: Ingest new papers
         if: github.event_name != 'push' || hashFiles('web/public/data/index.json') == ''
