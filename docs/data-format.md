@@ -51,7 +51,10 @@ interface Paper {
 Rules:
 - Merging is by DOI; later runs may *fill* empty fields (abstract, topics, image) but never blank them.
 - Files are the pipeline state: each run loads existing day files, merges, rewrites changed days and
-  drops days older than `retention_days`.
+  drops papers older than `retention_days`, or than the journal's `archive_days` when a journal entry has one
+  (low-volume journals kept longer, e.g. Org. Synth. 1095 days).
+- Backfill: the first time a journal is ingested (or its archive gets longer), Crossref discovery runs once over
+  its whole archive window; `pipeline/state/backfill.json` records what is done. At most 4 journals per run.
 - `date` prefers Crossref published-online (ChemRxiv: `posted`) over the feed pubDate, because some feeds
   (Wiley issue articles, ACS currentIssue) carry the issue date.
 - Generalist journals (`scope: chemistry`) only contain papers that passed the chemistry filter; Nature = research

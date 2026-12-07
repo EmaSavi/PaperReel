@@ -6,6 +6,8 @@ export interface JournalInfo {
   publisher: string;
   accent: string;
   default?: boolean;
+  /** Kept longer than the index retention_days (low-volume journals). */
+  archive_days?: number;
 }
 
 export interface DayEntry {

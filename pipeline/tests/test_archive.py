@@ -1,0 +1,63 @@
+"""Per-journal archive (archive_days) and the one-time backfill queue."""
+import datetime as dt
+import json
+
+from paperreels_pipeline.config import journal_from_dict
+from paperreels_pipeline.ingest import backfill_queue, load_backfill
+from paperreels_pipeline.store import write_output
+
+NOW = dt.datetime(2026, 12, 7, 12, tzinfo=dt.timezone.utc)
+
+
+def J(jid, **kw):
+    return journal_from_dict({"id": jid, "name": jid, "abbrev": jid, "publisher": "x", **kw})
+
+
+def paper(doi, journal, date):
+    return {"doi": doi, "title": doi, "journal": journal, "date": date, "online_at": date + "T00:00:00Z",
+            "authors": [], "abstract": None, "keywords": [], "topics": [], "toc_image_url": None,
+            "image_source": None, "url": "https://doi.org/" + doi}
+
+
+def test_archive_days_config():
+    j = J("orgsyn", archive_days=1095)
+    assert j.archive_days == 1095 and j.retention(90) == 1095
+    assert J("jacs").retention(90) == 90
+    assert J("x", archive_days=30).retention(90) == 90  # never shorter than the global retention
+
+
+def test_write_output_keeps_long_archive_per_journal(tmp_path):
+    papers = {
+        "a": paper("a", "jacs", "2026-12-01"),
+        "b": paper("b", "jacs", "2026-08-01"),      # past 90 days: dropped
+        "c": paper("c", "orgsyn", "2024-06-01"),    # within 3 years: kept
+        "d": paper("d", "orgsyn", "2023-06-01"),    # past 3 years: dropped
+    }
+    st = write_output(tmp_path, papers, [J("jacs"), J("orgsyn", archive_days=1095)], 90, NOW)
+    assert st["papers"] == 2 and st["dropped"] == 2
+    idx = json.loads((tmp_path / "index.json").read_text())
+    assert [d["date"] for d in idx["days"]] == ["2026-12-01", "2024-06-01"]
+    assert idx["retention_days"] == 90
+    by = {j["id"]: j for j in idx["journals"]}
+    assert by["orgsyn"]["archive_days"] == 1095 and "archive_days" not in by["jacs"]
+
+
+def test_backfill_queue():
+    by_id = {"jacs": J("jacs"), "orgsyn": J("orgsyn", archive_days=1095), "joc": J("joc")}
+    existing = {"a": paper("a", "jacs", "2026-12-01"), "b": paper("b", "joc", "2026-12-01")}
+    ids = ["jacs", "orgsyn", "joc"]
+    # nothing recorded: every journal, the one without papers first
+    assert backfill_queue(ids, by_id, {}, existing, 90, NOW) == ["orgsyn", "jacs", "joc"]
+    done = {"jacs": "2026-09-08", "orgsyn": "2023-12-08", "joc": "2026-09-10"}  # joc: 2 days of drift is fine
+    assert backfill_queue(ids, by_id, done, existing, 90, NOW) == []
+    # archive made longer later: filled again
+    assert backfill_queue(ids, by_id, {**done, "orgsyn": "2025-12-07"}, existing, 90, NOW) == ["orgsyn"]
+
+
+def test_load_backfill_tolerates_bad_files(tmp_path):
+    p = tmp_path / "backfill.json"
+    assert load_backfill(p) == {}
+    p.write_text("not json")
+    assert load_backfill(p) == {}
+    p.write_text(json.dumps({"jacs": "2026-09-08", "bad": 3}))
+    assert load_backfill(p) == {"jacs": "2026-09-08"}

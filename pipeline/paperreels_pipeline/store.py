@@ -105,16 +105,21 @@ def load_existing(out_dir) -> dict[str, dict]:
     return papers
 
 
-def journal_entry(j) -> dict:
-    return {"id": j.id, "name": j.name, "abbrev": j.abbrev, "publisher": j.publisher,
-            "accent": j.accent, "default": bool(j.default)}
+def journal_entry(j, retention_days: int | None = None) -> dict:
+    e = {"id": j.id, "name": j.name, "abbrev": j.abbrev, "publisher": j.publisher,
+         "accent": j.accent, "default": bool(j.default)}
+    if getattr(j, "archive_days", None) and (retention_days is None or j.archive_days > retention_days):
+        e["archive_days"] = j.archive_days
+    return e
 
 
 def write_output(out_dir, papers: dict[str, dict], journals, retention_days: int, now: dt.datetime) -> dict:
-    """Drop days older than retention, write changed day files + index.json. Returns stats."""
+    """Drop papers older than their journal's retention, write changed day files + index.json. Returns stats."""
     out = Path(out_dir)
-    cutoff = (now.date() - dt.timedelta(days=retention_days)).isoformat()
-    kept = {d: p for d, p in papers.items() if p["date"] >= cutoff}
+    keep_days = {j.id: max(retention_days, getattr(j, "archive_days", None) or 0) for j in journals}
+    cutoffs = {d: (now.date() - dt.timedelta(days=d)).isoformat() for d in set(keep_days.values()) | {retention_days}}
+    cutoff_of = lambda jid: cutoffs[keep_days.get(jid, retention_days)]  # noqa: E731
+    kept = {d: p for d, p in papers.items() if p["date"] >= cutoff_of(p.get("journal"))}
     dropped = len(papers) - len(kept)
     by_day: dict[str, list[dict]] = {}
     for p in kept.values():
@@ -155,7 +160,7 @@ def write_output(out_dir, papers: dict[str, dict], journals, retention_days: int
         "version": 1,
         "generated_at": iso_z(now),
         "retention_days": retention_days,
-        "journals": [journal_entry(j) for j in journals],
+        "journals": [journal_entry(j, retention_days) for j in journals],
         "days": days_meta,
     }
     if old_index is not None:

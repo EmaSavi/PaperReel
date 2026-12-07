@@ -224,6 +224,9 @@ journals:
     issn_e: 2333-3553
     openalex_source_id: S101014958
     rss: []   # no feed; orgsyn.org pages are behind an anti-harvest JS check (never bypass)
+    # robots.txt disallows procedure PDFs and figures for every crawler: no images, generated cards only.
+    # ~2-4 procedures a month: keep 3 years so older date ranges still show them.
+    archive_days: 1095
     accent: "#C08A3E"
     scope: all
     default: true

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAccount } from '../account';
 import { useSyncStatus } from '../sync';
 import type { DataClient } from '../data';
-import { SORT_LABELS, summarizeFilters, toCustom, utcDateString, type Filters, type RangePreset, type SortMode } from '../filters';
+import { SORT_LABELS, archiveNote, summarizeFilters, toCustom, utcDateString, type Filters, type RangePreset, type SortMode } from '../filters';
 import type { Availability } from '../hooks/useAvailableJournals';
 import { useMatchCount } from '../hooks/useMatchCount';
 import type { FeedIndex } from '../types';
@@ -169,6 +169,7 @@ export function SettingsSheet(p: Props) {
             </label>
           </div>
         )}
+        {filters.range === 'custom' && archiveNote(index) && <p className="sheet__hint">{archiveNote(index)}</p>}
 
         <h3 className="sheet__label">Sort</h3>
         <div className="segmented segmented--3" role="group" aria-label="Sort">

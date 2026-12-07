@@ -27,7 +27,12 @@ class Journal:
     default: bool = False
     api: str | None = None  # e.g. ChemRxiv public API
     crossref_prefix: str | None = None
+    # Keep this journal's papers longer than the global retention (low-volume journals, e.g. Org. Synth.).
+    archive_days: int | None = None
     extra: dict = field(default_factory=dict)
+
+    def retention(self, default: int) -> int:
+        return max(default, self.archive_days or 0)
 
     @property
     def issns(self) -> list[str]:
@@ -37,7 +42,7 @@ class Journal:
 
 _KNOWN = {
     "id", "name", "abbrev", "publisher", "issn_print", "issn_e", "openalex_source_id",
-    "rss", "accent", "scope", "default", "api", "crossref_prefix",
+    "rss", "accent", "scope", "default", "api", "crossref_prefix", "archive_days",
 }
 
 
@@ -51,6 +56,8 @@ def journal_from_dict(d: dict) -> Journal:
     kw["abbrev"] = d.get("abbrev") or ""
     kw["publisher"] = d.get("publisher") or ""
     kw["scope"] = d.get("scope") or "all"
+    if d.get("archive_days") is not None:
+        kw["archive_days"] = int(d["archive_days"])
     kw["extra"] = {k: v for k, v in d.items() if k not in _KNOWN}
     return Journal(**kw)
 

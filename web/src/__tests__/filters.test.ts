@@ -103,3 +103,13 @@ describe('withDefaultJournals', () => {
     expect(withDefaultJournals({ ...DF, journals: [] }, [{ id: 'x' }]).journals).toEqual([]);
   });
 });
+
+describe('archiveNote', () => {
+  it('names journals kept longer than the retention', async () => {
+    const { archiveNote } = await import('../filters');
+    expect(archiveNote(null)).toBeNull();
+    expect(archiveNote({ retention_days: 90, journals: [{ abbrev: 'JACS' }] })).toBe('Papers from the last 90 days.');
+    expect(archiveNote({ retention_days: 90, journals: [{ abbrev: 'JACS' }, { abbrev: 'Org. Synth.', archive_days: 1095 }] })).toBe('Papers from the last 90 days (Org. Synth.: 3 years).');
+    expect(archiveNote({ retention_days: 90, journals: [{ abbrev: 'X', archive_days: 180 }] })).toBe('Papers from the last 90 days (X: 180 days).');
+  });
+});

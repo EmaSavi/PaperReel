@@ -63,6 +63,16 @@ export interface DateRange {
   to: string | null;
 }
 
+const span = (days: number): string => (days % 365 === 0 || days % 365 < 5 ? `${Math.round(days / 365)} year${Math.round(days / 365) === 1 ? '' : 's'}` : `${days} days`);
+
+/** "Papers from the last 90 days (Org. Synth.: 3 years)." for the custom date range. */
+export function archiveNote(index: { retention_days?: number; journals?: { abbrev: string; archive_days?: number }[] } | null): string | null {
+  const keep = index?.retention_days;
+  if (!keep) return null;
+  const longer = (index?.journals ?? []).filter((j) => (j.archive_days ?? 0) > keep).map((j) => `${j.abbrev}: ${span(j.archive_days!)}`);
+  return `Papers from the last ${keep} days${longer.length ? ` (${longer.join(', ')})` : ''}.`;
+}
+
 /** Inclusive date window for the filters; null bound = open. */
 export function resolveRange(f: Filters, now: Date): DateRange {
   const today = utcDateString(now);

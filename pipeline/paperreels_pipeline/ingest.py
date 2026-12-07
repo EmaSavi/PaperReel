@@ -25,6 +25,7 @@ from .textclean import clean_title, exclusion_reason, journal_rule_reason
 DEFAULT_JOURNALS = ["jacs", "angew", "chemsci"]
 ENRICH_LOOKBACK_DAYS = 30
 CHEM_RECHECK_DAYS = 14        # keyword-excluded papers are re-evaluated for this long (OpenAlex topics lag)
+BACKFILL_PER_RUN = 4          # journals whose archive is filled per run (spreads Crossref/OpenAlex/page load)
 CROSSREF_BUDGET_S = 300       # per-journal time budget for Crossref paging (partial result + note when exceeded)
 MULTI_FEED_PUBLISHERS = {"acs", "cell"}   # use every listed feed (asap + currentIssue / inpress + current)
 
@@ -356,6 +357,33 @@ def summary_table(results: list[JournalStats], existing: dict[str, dict]) -> str
     return "\n".join([line(hdr), *[line(r) for r in rows]])
 
 
+def load_backfill(path) -> dict[str, str]:
+    """{journal id: earliest date its Crossref discovery has covered}."""
+    txt = read_text(path)
+    try:
+        d = json.loads(txt) if txt else {}
+    except ValueError:
+        d = {}
+    return {k: v for k, v in d.items() if isinstance(k, str) and isinstance(v, str)} if isinstance(d, dict) else {}
+
+
+def backfill_queue(journal_ids: list[str], by_id: dict, backfilled: dict[str, str], existing: dict[str, dict],
+                   retention: int, now: dt.datetime) -> list[str]:
+    """Journals whose archive window was never discovered in full (new journals, a longer archive_days),
+    journals without any paper first."""
+    have = {p.get("journal") for p in existing.values()}
+    out = []
+    for jid in journal_ids:
+        want = (now.date() - dt.timedelta(days=by_id[jid].retention(retention))).isoformat()
+        done = backfilled.get(jid)
+        if done is None or done > want:
+            # tolerate the daily drift: a window covered up to 2 days later is still "done"
+            if done is not None and (dt.date.fromisoformat(done) - dt.date.fromisoformat(want)).days <= 2:
+                continue
+            out.append(jid)
+    return sorted(out, key=lambda jid: (jid in have, journal_ids.index(jid)))
+
+
 def run(
     out_dir, journal_ids: list[str], *, days: int = 7, retention: int = 90, use_openalex: bool = True,
     use_pages: bool = True, max_pages: int = 100, client: HttpClient | None = None,
@@ -376,22 +404,34 @@ def run(
     excluded = load_excluded(sdir / "excluded.json")
     clog: list[dict] = []
     existing = load_existing(out_dir)
+    backfill_path = sdir / "backfill.json"
+    backfilled = load_backfill(backfill_path)
+    todo = backfill_queue(journal_ids, by_id, backfilled, existing, retention, now)[:BACKFILL_PER_RUN]
 
     results = []
     for jid in journal_ids:
         j = by_id[jid]
         pub = pubs.get(j.publisher) or Publisher(j.publisher)
+        jret = j.retention(retention)
+        jdays = jret if jid in todo else days
         t0 = time.monotonic()
         try:
-            st = process_journal(j, pub, client, existing, attempts, now=now, days=days, retention=retention,
+            st = process_journal(j, pub, client, existing, attempts, now=now, days=jdays, retention=jret,
                                  use_openalex=use_openalex, use_pages=use_pages, max_pages=max_pages,
                                  excluded=excluded, clog=clog, crossref_budget=crossref_budget)
         except Exception as e:  # one journal failing never stops the run
             st = JournalStats(jid, seconds=time.monotonic() - t0)
             st.notes.append(f"FAILED {type(e).__name__}: {str(e)[:120]}")
             traceback.print_exc()
+        if jid in todo:
+            failed = any(n.startswith(("FAILED", "crossref: HTTP", "crossref: invalid")) for n in st.notes)
+            st.notes.append(f"backfill {jret} d" + (" failed, retry next run" if failed else ""))
+            if not failed:
+                backfilled[jid] = (now.date() - dt.timedelta(days=jret)).isoformat()
         log(st.line())
         results.append(st)
+    if todo:
+        atomic_write_text(backfill_path, json.dumps(backfilled, indent=1, sort_keys=True) + "\n")
     if use_pages:
         save_attempts(state_path, attempts)
     save_excluded(sdir / "excluded.json", excluded, (now.date() - dt.timedelta(days=retention)).isoformat())
