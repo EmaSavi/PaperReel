@@ -1,0 +1,287 @@
+[
+  {
+    "doi": "10.1039/d6sc.101233",
+    "title": "Excited-State Dynamics of Thermally Activated Delayed Fluorescence Emitters",
+    "journal": "chemsci",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T22:57:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "tadf",
+      "oleds"
+    ],
+    "topics": [
+      "Photophysics"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1039/d6sc.101233",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T22:57:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.101370",
+    "title": "Nickel-Catalyzed Reductive Cross-Electrophile Coupling of Alkyl Halides",
+    "journal": "jacs",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T20:10:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "nickel",
+      "cross-coupling",
+      "reductive coupling"
+    ],
+    "topics": [
+      "Organometallic Chemistry",
+      "Catalysis"
+    ],
+    "toc_image_url": "/data/img/toc-10.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.101370",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T20:10:00Z"
+  },
+  {
+    "doi": "10.1002/anie.101507",
+    "title": "Single-Atom Iron Sites for Selective Methane Oxidation",
+    "journal": "angew",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T18:23:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu",
+      "Noah Williams"
+    ],
+    "abstract": "Catalytic enantioselective construction of quaternary stereocenters remains a central challenge in synthesis. Here we report a general strategy that combines a chiral phosphoric acid with a photoredox cycle to deliver the products in high yield and excellent enantioselectivity.\n\nMechanistic studies, including kinetic isotope effects and DFT calculations, support a radical-polar crossover pathway. The method was applied to the concise synthesis of three bioactive natural products.",
+    "keywords": [
+      "single-atom catalysts",
+      "methane"
+    ],
+    "topics": [
+      "Heterogeneous Catalysis"
+    ],
+    "toc_image_url": "/data/img/toc-11.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.101507",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T18:23:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.101644",
+    "title": "Biocatalytic Nitrene Transfer",
+    "journal": "jacs",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T16:36:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr."
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "biocatalysis",
+      "nitrene",
+      "directed evolution"
+    ],
+    "topics": [
+      "Enzyme Catalysis"
+    ],
+    "toc_image_url": "/data/img/toc-12.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.101644",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T16:36:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.101781",
+    "title": "Mechanochemical Synthesis of Perovskite Nanocrystals",
+    "journal": "chemsci",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T14:49:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi"
+    ],
+    "abstract": null,
+    "keywords": [
+      "mechanochemistry",
+      "perovskites"
+    ],
+    "topics": [
+      "Perovskite Materials"
+    ],
+    "toc_image_url": "/data/img/toc-13.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.101781",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T14:49:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.101918",
+    "title": "Selective Electrochemical Reduction of CO2 to Ethylene on Copper Grain Boundaries",
+    "journal": "jacs",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T12:02:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin",
+      "Fatima Zahra",
+      "Min-Jun Park",
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "electrocatalysis",
+      "co2 reduction",
+      "copper"
+    ],
+    "topics": [],
+    "toc_image_url": "/data/img/toc-14.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.101918",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T12:02:00Z"
+  },
+  {
+    "doi": "10.1002/anie.102055",
+    "title": "Frustrated Lewis Pair Activation of Dinitrogen",
+    "journal": "angew",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T10:15:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "flp",
+      "n2 activation"
+    ],
+    "topics": [
+      "Main Group Chemistry"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1002/anie.102055",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T10:15:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.102192",
+    "title": "Supramolecular Polymerization Pathway Control by Kinetic Trapping",
+    "journal": "chemsci",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T08:28:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss",
+      "Ludwig van Beethoven"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "supramolecular",
+      "self-assembly"
+    ],
+    "topics": [
+      "Supramolecular Chemistry"
+    ],
+    "toc_image_url": "/data/img/toc-16.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.102192",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T08:28:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.102329",
+    "title": "Radical Cation Diels–Alder Reactions Driven by Visible Light",
+    "journal": "jacs",
+    "date": "2026-12-06",
+    "online_at": "2026-12-06T06:41:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma"
+    ],
+    "abstract": "Catalytic enantioselective construction of quaternary stereocenters remains a central challenge in synthesis. Here we report a general strategy that combines a chiral phosphoric acid with a photoredox cycle to deliver the products in high yield and excellent enantioselectivity.\n\nMechanistic studies, including kinetic isotope effects and DFT calculations, support a radical-polar crossover pathway. The method was applied to the concise synthesis of three bioactive natural products.",
+    "keywords": [
+      "photocatalysis",
+      "cycloaddition"
+    ],
+    "topics": [
+      "Photochemistry"
+    ],
+    "toc_image_url": "/data/img/toc-17.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.102329",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-06T06:41:00Z"
+  }
+]

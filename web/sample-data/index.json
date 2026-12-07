@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T14:33:31.145Z",
+  "retention_days": 90,
+  "journals": [
+    {
+      "id": "jacs",
+      "name": "Journal of the American Chemical Society",
+      "abbrev": "J. Am. Chem. Soc.",
+      "publisher": "acs",
+      "accent": "#E8A33D",
+      "default": true
+    },
+    {
+      "id": "angew",
+      "name": "Angewandte Chemie International Edition",
+      "abbrev": "Angew. Chem. Int. Ed.",
+      "publisher": "wiley",
+      "accent": "#4F8FE6",
+      "default": true
+    },
+    {
+      "id": "orglett",
+      "name": "Organic Letters",
+      "abbrev": "Org. Lett.",
+      "publisher": "acs",
+      "accent": "#E0604C",
+      "default": true
+    },
+    {
+      "id": "joc",
+      "name": "The Journal of Organic Chemistry",
+      "abbrev": "J. Org. Chem.",
+      "publisher": "acs",
+      "accent": "#3FB68B",
+      "default": true
+    },
+    {
+      "id": "chemsci",
+      "name": "Chemical Science",
+      "abbrev": "Chem. Sci.",
+      "publisher": "rsc",
+      "accent": "#B65FD6",
+      "default": true
+    },
+    {
+      "id": "natchem",
+      "name": "Nature Chemistry",
+      "abbrev": "Nat. Chem.",
+      "publisher": "nature",
+      "accent": "#D9435F",
+      "default": true
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-12-07",
+      "file": "papers/2026-12-07.json",
+      "count": 9,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-12-06",
+      "file": "papers/2026-12-06.json",
+      "count": 9,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-12-04",
+      "file": "papers/2026-12-04.json",
+      "count": 7,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-12-03",
+      "file": "papers/2026-12-03.json",
+      "count": 10,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-12-02",
+      "file": "papers/2026-12-02.json",
+      "count": 10,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-12-01",
+      "file": "papers/2026-12-01.json",
+      "count": 10,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-11-29",
+      "file": "papers/2026-11-29.json",
+      "count": 10,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    },
+    {
+      "date": "2026-11-27",
+      "file": "papers/2026-11-27.json",
+      "count": 10,
+      "updated_at": "2026-12-07T14:33:31.145Z"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+[
+  {
+    "doi": "10.1021/jacs.204000",
+    "title": "Isolable Mesoionic Singlet Carbene (4)",
+    "journal": "jacs",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T21:51:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "carbene"
+    ],
+    "topics": [],
+    "toc_image_url": "/data/img/toc-3.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.204000",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T21:51:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.204001",
+    "title": "Machine-Learning-Guided Discovery of Low-Cost Organic Redox Flow Battery Electrolytes",
+    "journal": "chemsci",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T20:43:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim",
+      "Priya Nair",
+      "Anna Kowalski",
+      "Sara Ahmed"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "machine learning",
+      "flow batteries"
+    ],
+    "topics": [
+      "Electrochemical Energy Storage"
+    ],
+    "toc_image_url": "/data/img/toc-6.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.204001",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T20:43:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.204002",
+    "title": "Excited-State Dynamics of Thermally Activated Delayed Fluorescence Emitters (4)",
+    "journal": "chemsci",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T19:35:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "tadf",
+      "oleds"
+    ],
+    "topics": [
+      "Photophysics"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1039/d6sc.204002",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T19:35:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.204003",
+    "title": "Biocatalytic Nitrene Transfer",
+    "journal": "jacs",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T18:27:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "biocatalysis",
+      "nitrene",
+      "directed evolution"
+    ],
+    "topics": [
+      "Enzyme Catalysis"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1021/jacs.204003",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T18:27:00Z"
+  },
+  {
+    "doi": "10.1002/anie.204004",
+    "title": "Frustrated Lewis Pair Activation of Dinitrogen (4)",
+    "journal": "angew",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T17:19:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "flp",
+      "n2 activation"
+    ],
+    "topics": [
+      "Main Group Chemistry"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1002/anie.204004",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T17:19:00Z"
+  },
+  {
+    "doi": "10.1002/anie.204005",
+    "title": "Covalent Organic Frameworks as Proton Conductors",
+    "journal": "angew",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T16:11:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim",
+      "Priya Nair"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "cofs",
+      "proton conduction"
+    ],
+    "topics": [
+      "Porous Materials"
+    ],
+    "toc_image_url": "/data/img/toc-18.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.204005",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T16:11:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.204006",
+    "title": "Lithium-Ion Transport in Sulfide Solid Electrolytes (4)",
+    "journal": "jacs",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T15:03:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss",
+      "Ludwig van Beethoven",
+      "Sofia Rossi",
+      "Pedro Alvarez"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "solid electrolytes",
+      "batteries"
+    ],
+    "topics": [
+      "Solid-State Ionics"
+    ],
+    "toc_image_url": "/data/img/toc-21.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.204006",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T15:03:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.204007",
+    "title": "Phosphine-Catalyzed Annulations of Allenoates: Mechanism, Scope, and Synthetic Applications",
+    "journal": "jacs",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T14:55:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "phosphine catalysis",
+      "annulation"
+    ],
+    "topics": [
+      "Organocatalysis"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1021/jacs.204007",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T14:55:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.204008",
+    "title": "A Cobalt Molecular Catalyst for Neutral-pH Water Oxidation (4)",
+    "journal": "chemsci",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T13:42:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "water oxidation",
+      "cobalt"
+    ],
+    "topics": [
+      "Electrocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-2.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.204008",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T13:42:00Z"
+  },
+  {
+    "doi": "10.1002/anie.204009",
+    "title": "Total Synthesis of (−)-Daphnane Diterpenoids Enabled by a Bioinspired Cascade Cyclization and Late-Stage Oxidation Strategy Featuring Unprecedented Skeletal Rearrangement",
+    "journal": "angew",
+    "date": "2026-12-02",
+    "online_at": "2026-12-02T12:34:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss",
+      "Ludwig van Beethoven",
+      "Sofia Rossi",
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim",
+      "Priya Nair",
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin",
+      "Fatima Zahra",
+      "Min-Jun Park",
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu",
+      "Noah Williams",
+      "Maria Garcia-Lopez"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "total synthesis",
+      "natural products",
+      "cascade",
+      "diterpenoids",
+      "oxidation"
+    ],
+    "topics": [
+      "Synthetic Organic Chemistry"
+    ],
+    "toc_image_url": "/data/img/toc-5.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.204009",
+    "type": "preprint",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-02T12:34:00Z"
+  }
+]

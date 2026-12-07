@@ -1,0 +1,346 @@
+[
+  {
+    "doi": "10.1021/jacs.207000",
+    "title": "Phosphine-Catalyzed Annulations of Allenoates: Mechanism, Scope, and Synthetic Applications (7)",
+    "journal": "jacs",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T21:48:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "phosphine catalysis",
+      "annulation"
+    ],
+    "topics": [
+      "Organocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-24.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.207000",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T21:48:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.207001",
+    "title": "A Cobalt Molecular Catalyst for Neutral-pH Water Oxidation",
+    "journal": "chemsci",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T20:35:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "water oxidation",
+      "cobalt"
+    ],
+    "topics": [
+      "Electrocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-2.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.207001",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T20:35:00Z"
+  },
+  {
+    "doi": "10.1002/anie.207002",
+    "title": "Total Synthesis of (−)-Daphnane Diterpenoids Enabled by a Bioinspired Cascade Cyclization and Late-Stage Oxidation Strategy Featuring Unprecedented Skeletal Rearrangement (7)",
+    "journal": "angew",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T19:27:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu",
+      "Noah Williams",
+      "Maria Garcia-Lopez",
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss",
+      "Ludwig van Beethoven",
+      "Sofia Rossi",
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim",
+      "Priya Nair",
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin",
+      "Fatima Zahra",
+      "Min-Jun Park"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "total synthesis",
+      "natural products",
+      "cascade",
+      "diterpenoids",
+      "oxidation"
+    ],
+    "topics": [
+      "Synthetic Organic Chemistry"
+    ],
+    "toc_image_url": "/data/img/toc-5.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.207002",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T19:27:00Z"
+  },
+  {
+    "doi": "10.1002/anie.207003",
+    "title": "Strain-Promoted Click Chemistry in Living Cells",
+    "journal": "angew",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T18:19:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin",
+      "Fatima Zahra",
+      "Min-Jun Park",
+      "Jane Q. Smith"
+    ],
+    "abstract": null,
+    "keywords": [
+      "bioorthogonal",
+      "click chemistry"
+    ],
+    "topics": [
+      "Chemical Biology"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1002/anie.207003",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T18:19:00Z"
+  },
+  {
+    "doi": "10.1002/anie.207004",
+    "title": "Single-Atom Iron Sites for Selective Methane Oxidation (7)",
+    "journal": "angew",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T17:11:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim"
+    ],
+    "abstract": "Catalytic enantioselective construction of quaternary stereocenters remains a central challenge in synthesis. Here we report a general strategy that combines a chiral phosphoric acid with a photoredox cycle to deliver the products in high yield and excellent enantioselectivity.\n\nMechanistic studies, including kinetic isotope effects and DFT calculations, support a radical-polar crossover pathway. The method was applied to the concise synthesis of three bioactive natural products.",
+    "keywords": [
+      "single-atom catalysts",
+      "methane"
+    ],
+    "topics": [
+      "Heterogeneous Catalysis"
+    ],
+    "toc_image_url": "/data/img/toc-11.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.207004",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T17:11:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.207005",
+    "title": "Selective Electrochemical Reduction of CO2 to Ethylene on Copper Grain Boundaries",
+    "journal": "jacs",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T16:03:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss",
+      "Ludwig van Beethoven",
+      "Sofia Rossi",
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "electrocatalysis",
+      "co2 reduction",
+      "copper"
+    ],
+    "topics": [],
+    "toc_image_url": "/data/img/toc-14.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.207005",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T16:03:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.207006",
+    "title": "Radical Cation Diels–Alder Reactions Driven by Visible Light (7)",
+    "journal": "jacs",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T15:55:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu"
+    ],
+    "abstract": "Catalytic enantioselective construction of quaternary stereocenters remains a central challenge in synthesis. Here we report a general strategy that combines a chiral phosphoric acid with a photoredox cycle to deliver the products in high yield and excellent enantioselectivity.\n\nMechanistic studies, including kinetic isotope effects and DFT calculations, support a radical-polar crossover pathway. The method was applied to the concise synthesis of three bioactive natural products.",
+    "keywords": [
+      "photocatalysis",
+      "cycloaddition"
+    ],
+    "topics": [
+      "Photochemistry"
+    ],
+    "toc_image_url": "/data/img/toc-17.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.207006",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T15:55:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.207007",
+    "title": "Atroposelective Synthesis of Axially Chiral Biaryls via Organocatalysis",
+    "journal": "chemsci",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T14:47:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller"
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "atropisomers",
+      "organocatalysis"
+    ],
+    "topics": [
+      "Asymmetric Synthesis and Catalysis"
+    ],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1039/d6sc.207007",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T14:47:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.207008",
+    "title": "Quantum Dot Photocatalysts for Hydrogen Evolution (7)",
+    "journal": "chemsci",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T13:39:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "quantum dots",
+      "hydrogen evolution",
+      "photocatalysis"
+    ],
+    "topics": [
+      "Photocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-23.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.207008",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T13:39:00Z"
+  },
+  {
+    "doi": "10.1002/anie.207009",
+    "title": "Hydrophobic Zirconium MOFs for Humid CO2 Capture",
+    "journal": "angew",
+    "date": "2026-11-27",
+    "online_at": "2026-11-27T12:26:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "mof",
+      "co2 capture"
+    ],
+    "topics": [
+      "Metal-Organic Frameworks"
+    ],
+    "toc_image_url": "/data/img/toc-1.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.207009",
+    "type": "preprint",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-11-27T12:26:00Z"
+  }
+]

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel><title>Nature Chemistry</title><link>https://www.nature.com/nchem</link>
+<item>
+<title>A molecular machine</title>
+<link>https://www.nature.com/articles/s41557-025-01234-5</link>
+<guid isPermaLink="true">https://www.nature.com/articles/s41557-025-01234-5</guid>
+<dc:identifier>doi:10.1038/s41557-025-01234-5</dc:identifier>
+<dc:creator>N. Author</dc:creator>
+<pubDate>Wed, 03 Dec 2025 00:00:00 +0000</pubDate>
+<description>Short summary.</description>
+</item>
+<item>
+<title>With thumbnail</title>
+<link>https://www.nature.com/articles/s41586-025-09999-1?utm_source=rss</link>
+<media:thumbnail url="https://media.springernature.com/w144/thumb.jpg"/>
+<description>Another.</description>
+</item>
+</channel></rss>

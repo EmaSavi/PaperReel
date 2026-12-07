@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:prism="http://prismstandard.org/namespaces/basic/2.0/">
+<channel>
+<title>JACS: Just Accepted</title>
+<link>https://pubs.acs.org/toc/jacsat/0/0</link>
+<item>
+<title>Catalytic Asymmetric Hydrogenation of Widgets</title>
+<link>https://pubs.acs.org/doi/10.1021/jacs.5c01234?ref=feed</link>
+<guid isPermaLink="false">doi:10.1021/jacs.5c01234</guid>
+<dc:identifier>doi:10.1021/jacs.5c01234</dc:identifier>
+<dc:creator>Jane Doe</dc:creator>
+<dc:creator>John Roe</dc:creator>
+<pubDate>Mon, 01 Dec 2025 08:00:00 GMT</pubDate>
+<description>&lt;img src="/cms/asset/abcd/toc.gif" alt="TOC Graphic"&gt;&lt;br&gt;&lt;p&gt;We report a short teaser.&lt;/p&gt;</description>
+</item>
+<item>
+<title>An Item Without Any Image</title>
+<link>https://pubs.acs.org/doi/full/10.1021/jacs.5c05555</link>
+<description>&lt;p&gt;Plain text only.&lt;/p&gt;</description>
+</item>
+</channel>
+</rss>

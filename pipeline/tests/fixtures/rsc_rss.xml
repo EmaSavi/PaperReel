@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel rdf:about="https://feeds.rsc.org/rss/sc"><title>Chemical Science</title><link>https://pubs.rsc.org/en/journals/journalissues/sc</link></channel>
+<item rdf:about="https://pubs.rsc.org/en/content/articlelanding/2025/sc/d5sc01234a">
+<title>Radical cascades</title>
+<link>https://pubs.rsc.org/en/content/articlelanding/2025/sc/d5sc01234a</link>
+<dc:date>2025-12-03</dc:date>
+<dc:creator>X Y</dc:creator>
+<description>&lt;p&gt;Abstract text.&lt;/p&gt;</description>
+</item>
+<item rdf:about="http://xlink.rsc.org/?DOI=D5SC09999B">
+<title>Old style link</title>
+<link>http://xlink.rsc.org/?DOI=D5SC09999B</link>
+<description>no image</description>
+</item>
+</rdf:RDF>

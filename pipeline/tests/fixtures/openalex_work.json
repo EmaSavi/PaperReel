@@ -1,0 +1,7 @@
+{"id":"https://openalex.org/W123","doi":"https://doi.org/10.1021/JACS.5C01234","title":"Catalytic Asymmetric Hydrogenation of Widgets","publication_date":"2025-12-01",
+"abstract_inverted_index":{"We":[0],"report":[1],"a":[2,6],"new":[3],"catalyst":[4],"for":[5],"hydrogenation":[7]},
+"authorships":[{"author":{"display_name":"Jane Doe"}},{"author":{"display_name":"John Roe"}}],
+"topics":[{"display_name":"Asymmetric catalysis","subfield":{"display_name":"Catalysis"},"field":{"display_name":"Chemistry"}}],
+"keywords":[{"display_name":"hydrogenation"}],
+"primary_topic":{"display_name":"Asymmetric catalysis","subfield":{"display_name":"Organic Chemistry"},"field":{"display_name":"Chemistry"}},
+"primary_location":{"landing_page_url":"https://pubs.acs.org/doi/10.1021/jacs.5c01234"}}

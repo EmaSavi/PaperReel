@@ -1,0 +1,32 @@
+# Render Blueprint for the PaperReels API (free plan). New → Blueprint → pick this repo.
+# Render asks for the two values marked sync: false:
+#   DATABASE_URL  the Neon connection string (postgresql://…?sslmode=require)
+#   CORS_ORIGINS  the site origin, e.g. https://<github-user>.github.io
+services:
+  - type: web
+    name: paperreels-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: api
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: IMG_CACHE_DIR
+        value: /tmp/imgcache
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

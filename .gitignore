@@ -1,0 +1,22 @@
+pipeline/.cache/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+pipeline/probe/out/
+
+api/.secret_key
+api/*.db
+api/.imgcache/
+api/.venv/
+
+# Local-only: feed data and pipeline state live on the `data` branch (see .github/workflows/feed.yml)
+web/public/data/
+pipeline/state/
+web/dist/
+node_modules/
+.claude/
+catalog-check.md
+pipeline/probe/out-*/

@@ -1,0 +1,103 @@
+# Hourly: fetch new papers, keep the pipeline state on the `data` branch, rebuild and deploy the site
+# to GitHub Pages. Also runs on every push to main (rebuild only) and by hand (Actions → Run workflow).
+#
+# Repository settings needed (Settings → Secrets and variables → Actions):
+#   secret   CONTACT_EMAIL     email for the Crossref/OpenAlex polite pool (never written to the repo)
+#   secret   OPENALEX_API_KEY  optional
+#   variable API_URL           e.g. https://paperreels-api.onrender.com/api (empty = app without login/sync)
+# and Settings → Pages → Source: "GitHub Actions".
+name: feed
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Discovery window in days (use 30 for a backfill)"
+        default: "3"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore data branch
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth 1 origin data
+            git worktree add _data FETCH_HEAD
+            mkdir -p web/public/data pipeline/state
+            cp -r _data/data/. web/public/data/
+            cp -r _data/state/. pipeline/state/ 2>/dev/null || true
+          else
+            echo "No data branch yet: the first run starts from an empty feed."
+          fi
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Ingest new papers
+        if: github.event_name != 'push' || hashFiles('web/public/data/index.json') == ''
+        working-directory: pipeline
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          days="${{ github.event.inputs.days }}"
+          if [ ! -f ../web/public/data/index.json ]; then days=30; fi
+          uv sync --quiet
+          uv run python -m paperreels_pipeline.ingest --out ../web/public/data --journals all --days "${days:-3}"
+
+      - name: Save data branch
+        if: github.event_name != 'push' || hashFiles('_data/data/index.json') == ''
+        run: |
+          rm -rf _out && mkdir -p _out/data _out/state
+          cp -r web/public/data/. _out/data/
+          cp -r pipeline/state/. _out/state/ 2>/dev/null || true
+          cd _out
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "feed data $(date -u +%FT%TZ)"
+          # One commit, no history: the branch is just the current pipeline state.
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data:data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build site
+        working-directory: web
+        env:
+          VITE_API_URL: ${{ vars.API_URL }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,294 @@
+# PaperReels journal catalog.
+# Fields:
+#   id                 short stable id used everywhere (URLs, filters, colors)
+#   name / abbrev      display name and ISO-like abbreviation
+#   publisher          acs | wiley | rsc | nature | aaas | cell | chemrxiv
+#   issn_print/issn_e  ISSNs (null if none)
+#   openalex_source_id OpenAlex source id (S...), filled/verified by the catalog check
+#   rss                list of candidate feed URLs (first = preferred); may be empty
+#   accent             card accent color (hex)
+#   scope              all | chemistry  (chemistry = generalist journal, keep only chemistry papers)
+#   default            true = in the starting feed
+#
+# Publisher strategy (decided after the Phase 0 probe, see docs/phase0-strategy.md):
+#   discovery: where new DOIs come from (feeds are polled often; Crossref fills gaps)
+#   image:     rss = <img> in feed item | page = landing-page og:image / first figure | generated = fallback card
+#   abstract:  ordered list of sources, first non-empty wins
+#   page_fetch: landing-page fetch allowed in production (user approved 2026-12-07 for nature.com and
+#              science.org ONLY; once per new DOI, >= 2 s between requests, cached, no email in UA)
+publishers:
+  acs:      {discovery: [rss, crossref], image: rss,       abstract: [crossref, openalex, rss],  page_fetch: false}
+  wiley:    {discovery: [rss, crossref], image: rss,       abstract: [crossref, rss, openalex],  page_fetch: false}
+  rsc:      {discovery: [crossref, rss], image: generated, abstract: [openalex, rss, crossref],  page_fetch: false}
+  nature:   {discovery: [rss, crossref], image: page,      abstract: [rss, page, openalex],      page_fetch: true}
+  aaas:     {discovery: [rss, crossref], image: page,      abstract: [openalex, crossref, page], page_fetch: true}
+  cell:     {discovery: [rss, crossref], image: generated, abstract: [rss, openalex, crossref],  page_fetch: false}
+  orgsyn:   {discovery: [crossref],      image: generated, abstract: [crossref, openalex],       page_fetch: false}
+  chemrxiv: {discovery: [crossref],      image: generated, abstract: [openalex, crossref],       page_fetch: false}
+journals:
+  # ---------- base six ----------
+  - id: jacs
+    name: Journal of the American Chemical Society
+    abbrev: J. Am. Chem. Soc.
+    publisher: acs
+    issn_print: 0002-7863
+    issn_e: 1520-5126
+    openalex_source_id: S111155417
+    rss:
+      - https://pubs.acs.org/rss/jacsat/asap.xml
+      - https://pubs.acs.org/rss/jacsat/currentIssue.xml
+      - https://pubs.acs.org/action/showFeed?type=axatoc&feed=rss&jc=jacsat
+      - https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=jacsat
+    accent: "#E8A33D"
+    scope: all
+    default: true
+  - id: angew
+    name: Angewandte Chemie International Edition
+    abbrev: Angew. Chem. Int. Ed.
+    publisher: wiley
+    issn_print: 1433-7851
+    issn_e: 1521-3773
+    openalex_source_id: S67393510
+    rss:
+      - https://onlinelibrary.wiley.com/feed/15213773/most-recent
+    accent: "#4F8FE6"
+    scope: all
+    default: true
+  - id: orglett
+    name: Organic Letters
+    abbrev: Org. Lett.
+    publisher: acs
+    issn_print: 1523-7060
+    issn_e: 1523-7052
+    openalex_source_id: S201989124
+    rss:
+      - https://pubs.acs.org/rss/orlef7/asap.xml
+      - https://pubs.acs.org/rss/orlef7/currentIssue.xml
+      - https://pubs.acs.org/action/showFeed?type=axatoc&feed=rss&jc=orlef7
+      - https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=orlef7
+    accent: "#E0604C"
+    scope: all
+    default: true
+  - id: joc
+    name: The Journal of Organic Chemistry
+    abbrev: J. Org. Chem.
+    publisher: acs
+    issn_print: 0022-3263
+    issn_e: 1520-6904
+    openalex_source_id: S205050996
+    rss:
+      - https://pubs.acs.org/rss/joceah/asap.xml
+      - https://pubs.acs.org/rss/joceah/currentIssue.xml
+      - https://pubs.acs.org/action/showFeed?type=axatoc&feed=rss&jc=joceah
+      - https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=joceah
+    accent: "#3FB68B"
+    scope: all
+    default: true
+  - id: chemsci
+    name: Chemical Science
+    abbrev: Chem. Sci.
+    publisher: rsc
+    issn_print: 2041-6520
+    issn_e: 2041-6539
+    openalex_source_id: S184645833
+    rss:
+      - https://pubs.rsc.org/rss/site_1000029/advanceAccess_1000016.xml
+      - https://feeds.rsc.org/rss/sc
+    accent: "#B65FD6"
+    scope: all
+    default: true
+  - id: natchem
+    name: Nature Chemistry
+    abbrev: Nat. Chem.
+    publisher: nature
+    issn_print: 1755-4330
+    issn_e: 1755-4349
+    openalex_source_id: S202193212
+    rss:
+      - https://www.nature.com/nchem.rss
+    accent: "#D9435F"
+    scope: all
+    default: true
+  # ---------- catalysis ----------
+  - id: acscatal
+    name: ACS Catalysis
+    abbrev: ACS Catal.
+    publisher: acs
+    issn_print: null
+    issn_e: 2155-5435
+    openalex_source_id: S37391459
+    rss:
+      - https://pubs.acs.org/rss/accacs/asap.xml
+      - https://pubs.acs.org/rss/accacs/currentIssue.xml
+      - https://pubs.acs.org/action/showFeed?type=axatoc&feed=rss&jc=accacs
+      - https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=accacs
+    accent: "#2FA7B8"
+    scope: all
+    default: false
+  - id: natcatal
+    name: Nature Catalysis
+    abbrev: Nat. Catal.
+    publisher: nature
+    issn_print: null
+    issn_e: 2520-1158
+    openalex_source_id: S4210229375
+    rss:
+      - https://www.nature.com/natcatal.rss
+    accent: "#C2557A"
+    scope: all
+    default: false
+  - id: acscentsci
+    name: ACS Central Science
+    abbrev: ACS Cent. Sci.
+    publisher: acs
+    issn_print: 2374-7943
+    issn_e: 2374-7951
+    openalex_source_id: S2765035057
+    rss:
+      - https://pubs.acs.org/rss/acscii/asap.xml
+      - https://pubs.acs.org/rss/acscii/currentIssue.xml
+      - https://pubs.acs.org/action/showFeed?type=axatoc&feed=rss&jc=acscii
+      - https://pubs.acs.org/action/showFeed?type=etoc&feed=rss&jc=acscii
+    accent: "#D98E2B"
+    scope: all
+    default: false
+  # ---------- synthesis / organic ----------
+  - id: natsynth
+    name: Nature Synthesis
+    abbrev: Nat. Synth.
+    publisher: nature
+    issn_print: null
+    issn_e: 2731-0582
+    openalex_source_id: S4210215815
+    rss:
+      - https://www.nature.com/natsynth.rss
+    accent: "#9C5BD1"
+    scope: all
+    default: false
+  - id: adsc
+    name: Advanced Synthesis & Catalysis
+    abbrev: Adv. Synth. Catal.
+    publisher: wiley
+    issn_print: 1615-4150
+    issn_e: 1615-4169
+    openalex_source_id: S36069537
+    rss:
+      - https://onlinelibrary.wiley.com/feed/16154169/most-recent
+    accent: "#5C7CFA"
+    scope: all
+    default: false
+  - id: chemeurj
+    name: Chemistry – A European Journal
+    abbrev: Chem. Eur. J.
+    publisher: wiley
+    issn_print: 0947-6539
+    issn_e: 1521-3765
+    openalex_source_id: S68911691
+    rss:
+      - https://chemistry-europe.onlinelibrary.wiley.com/feed/15213765/most-recent
+      - https://onlinelibrary.wiley.com/feed/15213765/most-recent
+    accent: "#3E9BD6"
+    scope: all
+    default: false
+  - id: orgchemfront
+    name: Organic Chemistry Frontiers
+    abbrev: Org. Chem. Front.
+    publisher: rsc
+    issn_print: 2052-4110
+    issn_e: 2052-4129
+    openalex_source_id: S2764884854
+    rss:
+      - https://pubs.rsc.org/rss/site_1000165/advanceAccess_1000084.xml
+      - https://feeds.rsc.org/rss/qo
+    accent: "#4DBF6E"
+    scope: all
+    default: false
+  - id: chemcomm
+    name: Chemical Communications
+    abbrev: Chem. Commun.
+    publisher: rsc
+    issn_print: 1359-7345
+    issn_e: 1364-548X
+    openalex_source_id: S152760256
+    rss:
+      - https://pubs.rsc.org/rss/site_1000027/advanceAccess_1000015.xml
+      - https://feeds.rsc.org/rss/cc
+    accent: "#8C6CE0"
+    scope: all
+    default: false
+  - id: orgsyn
+    name: Organic Syntheses
+    abbrev: Org. Synth.
+    publisher: orgsyn
+    issn_print: 0078-6209
+    issn_e: 2333-3553
+    openalex_source_id: S101014958
+    rss: []   # no feed; orgsyn.org pages are behind an anti-harvest JS check (never bypass)
+    accent: "#C08A3E"
+    scope: all
+    default: true
+  # ---------- generalists (chemistry only) ----------
+  - id: nature
+    name: Nature
+    abbrev: Nature
+    publisher: nature
+    issn_print: 0028-0836
+    issn_e: 1476-4687
+    openalex_source_id: S137773608
+    rss:
+      - https://www.nature.com/nature.rss
+    accent: "#E5484D"
+    scope: chemistry
+    default: false
+  - id: science
+    name: Science
+    abbrev: Science
+    publisher: aaas
+    issn_print: 0036-8075
+    issn_e: 1095-9203
+    openalex_source_id: S3880285
+    rss:
+      - https://www.science.org/action/showFeed?type=axatoc&feed=rss&jc=science
+      - https://www.science.org/action/showFeed?type=etoc&feed=rss&jc=science
+    accent: "#C9372C"
+    scope: chemistry
+    default: false
+  - id: natcommun
+    name: Nature Communications
+    abbrev: Nat. Commun.
+    publisher: nature
+    issn_print: null
+    issn_e: 2041-1723
+    openalex_source_id: S64187185
+    rss:
+      - https://www.nature.com/ncomms.rss
+    accent: "#E07A5F"
+    scope: chemistry
+    default: false
+  - id: chem
+    name: Chem
+    abbrev: Chem
+    publisher: cell
+    issn_print: 2451-9294
+    issn_e: 2451-9308
+    openalex_source_id: S2898106599
+    rss:
+      - https://www.cell.com/chem/inpress.rss
+      - https://www.cell.com/chem/current.rss
+    accent: "#F28C38"
+    scope: chemistry
+    default: false
+  # ---------- preprints ----------
+  - id: chemrxiv
+    name: ChemRxiv
+    abbrev: ChemRxiv
+    publisher: chemrxiv
+    issn_print: null
+    issn_e: 2573-2293
+    openalex_source_id: S4393918830
+    rss: []
+    api: https://chemrxiv.org/engage/chemrxiv/public-api/v1/items?sort=PUBLISHED_DATE_DESC&limit=20
+    crossref_prefix: "10.26434"
+    accent: "#8A8F98"
+    scope: all
+    default: false

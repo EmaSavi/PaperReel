@@ -1,0 +1,228 @@
+[
+  {
+    "doi": "10.1002/anie.102466",
+    "title": "Covalent Organic Frameworks as Proton Conductors",
+    "journal": "angew",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T22:54:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont",
+      "Tobias Müller",
+      "Chloe Martin",
+      "Fatima Zahra",
+      "Min-Jun Park"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "cofs",
+      "proton conduction"
+    ],
+    "topics": [
+      "Porous Materials"
+    ],
+    "toc_image_url": "/data/img/toc-18.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1002/anie.102466",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T22:54:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.102603",
+    "title": "Cryo-EM Structure of a Nonribosomal Peptide Synthetase Module",
+    "journal": "jacs",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T20:07:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu",
+      "Noah Williams",
+      "Maria Garcia-Lopez",
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "cryo-em",
+      "nrps"
+    ],
+    "topics": [
+      "Structural Biology"
+    ],
+    "toc_image_url": "/data/img/toc-19.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.102603",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T20:07:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.102740",
+    "title": "Atroposelective Synthesis of Axially Chiral Biaryls via Organocatalysis",
+    "journal": "chemsci",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T18:20:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr."
+    ],
+    "abstract": "We report the first isolable example of a room-temperature stable singlet carbene featuring a mesoionic backbone. Single-crystal X-ray diffraction, NMR spectroscopy and computational analysis reveal strong sigma-donation and weak pi-acceptance.",
+    "keywords": [
+      "atropisomers",
+      "organocatalysis"
+    ],
+    "topics": [
+      "Asymmetric Synthesis and Catalysis"
+    ],
+    "toc_image_url": "/data/img/toc-20.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.102740",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T18:20:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.102877",
+    "title": "Lithium-Ion Transport in Sulfide Solid Electrolytes",
+    "journal": "jacs",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T16:33:00Z",
+    "authors": [
+      "Pedro Alvarez",
+      "David Cohen",
+      "Giulia Bianchi",
+      "Li Wei",
+      "Rahul Sharma",
+      "Hannah Kim",
+      "Priya Nair",
+      "Anna Kowalski"
+    ],
+    "abstract": "Late-stage C-H functionalization enables rapid diversification of complex molecules. Using a bifunctional ligand, we achieve site-selective meta-C-H arylation of a broad range of arenes, including drug-like scaffolds, under mild conditions.",
+    "keywords": [
+      "solid electrolytes",
+      "batteries"
+    ],
+    "topics": [
+      "Solid-State Ionics"
+    ],
+    "toc_image_url": "/data/img/toc-21.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.102877",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T16:33:00Z"
+  },
+  {
+    "doi": "10.1002/anie.103014",
+    "title": "Ring Expansion of Azetidines",
+    "journal": "angew",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T14:46:00Z",
+    "authors": [
+      "Anna Kowalski",
+      "Sara Ahmed",
+      "Jean-Pierre Dupont"
+    ],
+    "abstract": null,
+    "keywords": [
+      "ring expansion",
+      "azetidine"
+    ],
+    "topics": [],
+    "toc_image_url": null,
+    "image_source": null,
+    "url": "https://doi.org/10.1002/anie.103014",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T14:46:00Z"
+  },
+  {
+    "doi": "10.1039/d6sc.103151",
+    "title": "Quantum Dot Photocatalysts for Hydrogen Evolution",
+    "journal": "chemsci",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T12:59:00Z",
+    "authors": [
+      "Jane Q. Smith",
+      "Aiko Tanaka",
+      "Wei Zhang",
+      "Yuki Sato",
+      "Xin Liu",
+      "Noah Williams"
+    ],
+    "abstract": "Metal-organic frameworks (MOFs) offer tunable porosity for gas separation, yet their stability under humid conditions limits deployment. We describe a family of zirconium MOFs bearing hydrophobic linkers that retain crystallinity after 500 adsorption-desorption cycles and show CO2/N2 selectivity above 150.",
+    "keywords": [
+      "quantum dots",
+      "hydrogen evolution",
+      "photocatalysis"
+    ],
+    "topics": [
+      "Photocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-23.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1039/d6sc.103151",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T12:59:00Z"
+  },
+  {
+    "doi": "10.1021/jacs.103288",
+    "title": "Phosphine-Catalyzed Annulations of Allenoates: Mechanism, Scope, and Synthetic Applications",
+    "journal": "jacs",
+    "date": "2026-12-04",
+    "online_at": "2026-12-04T10:12:00Z",
+    "authors": [
+      "Elena Petrova",
+      "Omar Haddad",
+      "Lars Andersson",
+      "John A. Smith Jr.",
+      "Karl Friedrich Gauss"
+    ],
+    "abstract": "The development of earth-abundant catalysts for water oxidation is essential for sustainable fuel production. A cobalt-based molecular catalyst is reported that operates at an overpotential of 280 mV with a turnover frequency exceeding 1,000 s-1 in neutral aqueous solution.",
+    "keywords": [
+      "phosphine catalysis",
+      "annulation"
+    ],
+    "topics": [
+      "Organocatalysis"
+    ],
+    "toc_image_url": "/data/img/toc-24.svg",
+    "image_source": "rss",
+    "url": "https://doi.org/10.1021/jacs.103288",
+    "type": "article",
+    "sources": [
+      "rss",
+      "crossref"
+    ],
+    "first_seen_at": "2026-12-04T10:12:00Z"
+  }
+]
