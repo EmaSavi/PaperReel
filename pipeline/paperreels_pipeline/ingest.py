@@ -264,13 +264,17 @@ def process_journal(
     st.candidates = len(cands)
     fresh = set(cands)
 
-    # recent stored papers of this journal that still miss something
+    # stored papers of this journal that still miss something: recent ones for metadata; for page-image publishers
+    # also older ones whose page was never tried (archive backfills stop at the page cap)
     lookback = (now.date() - dt.timedelta(days=ENRICH_LOOKBACK_DAYS)).isoformat()
     for doi, p in existing.items():
-        if p["journal"] == j.id and doi not in cands and p["date"] >= lookback:
-            needs = not p["topics"] or not p["abstract"] or (pub.page_fetch and not p["toc_image_url"])
-            if needs:
-                cands[doi] = Cand(doi, existing=p)
+        if p["journal"] != j.id or doi in cands:
+            continue
+        recent = p["date"] >= lookback
+        no_image = pub.page_fetch and not p["toc_image_url"]
+        if (recent and (not p["topics"] or not p["abstract"] or no_image)) or (
+                no_image and use_pages and doi not in attempts):
+            cands[doi] = Cand(doi, existing=p)
 
     if use_openalex:
         todo = [d for d, c in cands.items() if not (c.existing and c.existing["topics"])]

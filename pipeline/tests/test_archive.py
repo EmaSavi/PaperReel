@@ -64,3 +64,35 @@ def test_load_backfill_tolerates_bad_files(tmp_path):
     assert load_backfill(p) == {}
     p.write_text(json.dumps({"jacs": "2026-09-08", "bad": 3}))
     assert load_backfill(p) == {"jacs": "2026-09-08"}
+
+
+def test_old_archive_papers_get_a_page_image_once(monkeypatch):
+    from paperreels_pipeline import ingest
+    from paperreels_pipeline.config import Journal, Publisher
+    from paperreels_pipeline.pagefetch import PageInfo
+    from paperreels_pipeline.store import normalize_paper
+
+    j = Journal(id="natchem", name="NC", publisher="nature", issn_e="1755-4349")
+    pub = Publisher("nature", ["crossref"], "page", ["rss", "page", "openalex"], True)
+    monkeypatch.setattr(ingest.crossref, "fetch_indexed_since", lambda *a, **k: ([], None))
+    fetched = []
+
+    def fake_page(client, doi):
+        fetched.append(doi)
+        return PageInfo(doi, ok=True, og_image="https://media.springernature.com/lw685/x/" + doi[-1] + ".png")
+
+    monkeypatch.setattr(ingest, "fetch_page", fake_page)
+    old = {"10.1038/s41557-026-1": "2026-10-01", "10.1038/s41557-026-2": "2026-10-02"}
+    existing = {d: normalize_paper(dict(paper(d, "natchem", day), topics=["t"], abstract="a"))
+                for d, day in old.items()}
+    attempts = {"10.1038/s41557-026-2": "2026-10-03T00:00:00Z"}  # tried before: not again
+    ingest.process_journal(j, pub, object(), existing, attempts, now=NOW, days=3, retention=90, use_openalex=False,
+                           use_pages=True, max_pages=10)
+    assert fetched == ["10.1038/s41557-026-1"]
+    assert existing["10.1038/s41557-026-1"]["toc_image_url"].endswith("/1.png")
+    assert existing["10.1038/s41557-026-2"]["toc_image_url"] is None
+    assert "10.1038/s41557-026-1" in attempts
+    fetched.clear()
+    ingest.process_journal(j, pub, object(), existing, attempts, now=NOW, days=3, retention=90, use_openalex=False,
+                           use_pages=True, max_pages=10)
+    assert fetched == []
