@@ -19,10 +19,10 @@
 publishers:
   acs:      {discovery: [rss, crossref], image: rss,       abstract: [crossref, openalex, rss],  page_fetch: false}
   wiley:    {discovery: [rss, crossref], image: rss,       abstract: [crossref, rss, openalex],  page_fetch: false}
-  rsc:      {discovery: [crossref, rss], image: generated, abstract: [openalex, rss, crossref],  page_fetch: false}
+  rsc:      {discovery: [crossref, rss], image: generated, abstract: [openalex, rss, crossref],  page_fetch: false, pmc_images: true}
   nature:   {discovery: [rss, crossref], image: page,      abstract: [rss, page, openalex],      page_fetch: true}
   aaas:     {discovery: [rss, crossref], image: page,      abstract: [openalex, crossref, page], page_fetch: true}
-  cell:     {discovery: [rss, crossref], image: generated, abstract: [rss, openalex, crossref],  page_fetch: false}
+  cell:     {discovery: [rss, crossref], image: generated, abstract: [rss, openalex, crossref],  page_fetch: false, pmc_images: true}
   orgsyn:   {discovery: [crossref],      image: generated, abstract: [crossref, openalex],       page_fetch: false}
   chemrxiv: {discovery: [crossref],      image: generated, abstract: [openalex, crossref],       page_fetch: false}
 journals:

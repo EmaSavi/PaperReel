@@ -38,7 +38,7 @@ export interface Paper {
   keywords: string[];
   topics: string[];
   toc_image_url: string | null;
-  image_source: 'rss' | 'page' | null;
+  image_source: 'rss' | 'page' | 'pmc' | null;
   url: string;
   type: 'article' | 'preprint';
   sources: string[];

@@ -76,6 +76,7 @@ class Publisher:
     image: str = "generated"  # rss | page | generated
     abstract: list[str] = field(default_factory=lambda: ["crossref", "openalex", "rss"])
     page_fetch: bool = False
+    pmc_images: bool = False  # graphical abstracts of open-access papers from PubMed Central
 
 
 def load_publishers(path: str | Path | None = None) -> dict[str, Publisher]:
@@ -91,5 +92,6 @@ def load_publishers(path: str | Path | None = None) -> dict[str, Publisher]:
             image=d.get("image") or "generated",
             abstract=list(d.get("abstract") or ["crossref", "openalex", "rss"]),
             page_fetch=bool(d.get("page_fetch", False)),
+            pmc_images=bool(d.get("pmc_images", False)),
         )
     return out

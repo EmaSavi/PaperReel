@@ -40,7 +40,7 @@ interface Paper {
   keywords: string[];       // free keywords (OpenAlex keywords, publisher keywords), lower-case, deduped
   topics: string[];         // OpenAlex topic display names (may be empty when OpenAlex lags)
   toc_image_url: string | null;  // absolute https URL of the graphical abstract, hotlinked
-  image_source: "rss" | "page" | null;
+  image_source: "rss" | "page" | "pmc" | null;  // pmc: open-access copy in PubMed Central
   url: string;              // https://doi.org/<doi>
   type: "article" | "preprint";
   sources: string[];        // which sources contributed, e.g. ["rss","crossref","openalex"]
@@ -60,6 +60,10 @@ Rules:
   paper is younger than 10 days (new articles get their figures later). `pipeline/state/page_attempts.json` keeps
   the last try per DOI. Springer Nature thumbnails of other articles (related content, `art%3A<other doi>`) are
   never taken as the paper's figure.
+- PMC images (RSC, Cell Press): papers still without an image are looked up in PubMed Central (NCBI ID converter,
+  then the article's file list in the AWS Open Data bucket `pmc-oa-opendata`); the open-access ones get the
+  graphical abstract (`…-ga.webp`, latest version), hotlinked from the bucket. Not yet deposited: asked again after
+  24 h (`page_attempts.json`, key `pmc:<doi>`). Chem. Sci. is fully open access (deposit 1–2 weeks after publication).
 - `date` prefers Crossref published-online (ChemRxiv: `posted`) over the feed pubDate, because some feeds
   (Wiley issue articles, ACS currentIssue) carry the issue date.
 - Generalist journals (`scope: chemistry`) only contain papers that passed the chemistry filter; Nature = research

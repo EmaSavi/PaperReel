@@ -13,7 +13,7 @@ import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import chemfilter, crossref, openalex, rss
+from . import chemfilter, crossref, openalex, pmc, rss
 from .config import PIPELINE_ROOT, Journal, Publisher, load_journals, load_publishers
 from .http import HttpClient
 from .models import Work
@@ -30,6 +30,9 @@ CROSSREF_BUDGET_S = 300       # per-journal time budget for Crossref paging (par
 MULTI_FEED_PUBLISHERS = {"acs", "cell"}   # use every listed feed (asap + currentIssue / inpress + current)
 PAGE_RETRY_DAYS = 10         # a page without an image is fetched again while the paper is this young
 PAGE_RETRY_HOURS = 12        # ... at most this often (new Nature articles get their figures hours later)
+PMC_LOOKUPS_PER_RUN = 400    # DOIs sent to the PMC ID converter per journal and run
+PMC_PAGES_PER_RUN = 60       # PMC article pages per journal and run (1 s apart)
+PMC_RETRY_HOURS = 24         # a paper not (yet) in PMC is looked up again after this long
 
 
 @dataclass
@@ -40,6 +43,7 @@ class Cand:
     oa: Work | None = None
     page: PageInfo | None = None
     existing: dict | None = None
+    pmc_image: str | None = None
 
 
 @dataclass
@@ -148,6 +152,8 @@ def build_record(c: Cand, j: Journal, pub: Publisher, now: dt.datetime) -> dict:
     elif pub.image == "page" and c.page and c.page.ok:
         image = pick_page_image(c.page.og_image, c.page.twitter_image, c.page.figure_imgs)
         image_source = "page" if image else None
+    if not image and c.pmc_image:
+        image, image_source = c.pmc_image, "pmc"
 
     abstract = choose_abstract(pub.abstract, {
         "crossref": c.cr.abstract if c.cr else None,
@@ -217,6 +223,53 @@ def page_due(doi: str, paper_date: str, attempts: dict[str, str], now: dt.dateti
     except ValueError:
         return True
     return now - t >= dt.timedelta(hours=PAGE_RETRY_HOURS)
+
+
+def pmc_fill(client: HttpClient, j: Journal, cands: dict[str, Cand], existing: dict[str, dict],
+             attempts: dict[str, str], now: dt.datetime, notes: list[str]) -> int:
+    """Graphical abstracts from PubMed Central for papers still without an image (new and stored), newest first.
+    `attempts["pmc:<doi>"]` spaces the lookups PMC_RETRY_HOURS apart (deposits arrive 1-2 weeks after publication)."""
+    def due(doi):
+        last = attempts.get("pmc:" + doi)
+        if not last:
+            return True
+        try:
+            return now - dt.datetime.fromisoformat(last.replace("Z", "+00:00")) >= dt.timedelta(hours=PMC_RETRY_HOURS)
+        except ValueError:
+            return True
+
+    todo: dict[str, str] = {}
+    for doi, c in cands.items():
+        if not (c.existing and c.existing["toc_image_url"]):
+            todo[doi] = c.existing["date"] if c.existing else now.date().isoformat()
+    for doi, p in existing.items():
+        if p["journal"] == j.id and doi not in todo and not p["toc_image_url"]:
+            todo[doi] = p["date"]
+    dois = sorted((d for d in todo if due(d)), key=lambda d: todo[d], reverse=True)[:PMC_LOOKUPS_PER_RUN]
+    if not dois:
+        return 0
+    ids, err = pmc.pmcids(client, dois)
+    if err:
+        notes.append(f"pmc: {err}")
+        return 0
+    found = 0
+    for doi in dois:
+        if doi not in ids:
+            attempts["pmc:" + doi] = iso_z(now)
+    for n, doi in enumerate(d for d in dois if d in ids):
+        if n >= PMC_PAGES_PER_RUN:
+            notes.append(f"pmc page cap {PMC_PAGES_PER_RUN} reached")
+            break
+        url, transient = pmc.fetch_image(client, ids[doi])
+        if not transient:
+            attempts["pmc:" + doi] = iso_z(now)
+        if url:
+            found += 1
+            if doi in cands:
+                cands[doi].pmc_image = url
+            else:
+                cands[doi] = Cand(doi, existing=existing[doi], pmc_image=url)
+    return found
 
 
 # ------------------------------------------------------------------ per-journal pipeline
@@ -355,6 +408,11 @@ def process_journal(
                 st.chem_excluded += 1
                 del cands[doi]
         st.pages_fetched = n
+
+    if use_pages and pub.pmc_images:
+        found = pmc_fill(client, j, cands, existing, attempts, now, st.notes)
+        if found:
+            st.notes.append(f"pmc images {found}")
 
     for doi, c in cands.items():
         merged = merge_paper(c.existing, build_record(c, j, pub, now))
