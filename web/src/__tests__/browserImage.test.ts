@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardImage, orgsynFigureUrl } from '../browserImage';
+import { cardImage, orgsynFigureUrl, springerFigureUrl } from '../browserImage';
 
 describe('browser-only images', () => {
   it('builds the Org. Synth. scheme URL from the DOI', () => {
@@ -29,5 +29,19 @@ describe('"only with graphical abstract" counts browser-only images', () => {
     ] as never[];
     const f = { journals: ['orgsyn', 'chemcomm'], range: 'custom', from: '2026-12-01', to: '2026-12-09', include: [], exclude: [], authors: [], onlyImages: true, sort: 'newest' } as never;
     expect(filterPapers(papers, f, new Date('2026-12-09T12:00:00Z')).map((p: { journal: string }) => p.journal)).toEqual(['orgsyn']);
+  });
+});
+
+
+describe('springerFigureUrl', () => {
+  it('builds Figure 1 from a Springer Nature DOI', () => {
+    expect(springerFigureUrl('10.1038/s41467-026-79308-9')).toBe(
+      'https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41467-026-79308-9/MediaObjects/41467_2026_79308_Fig1_HTML.png',
+    );
+    expect(springerFigureUrl('10.1038/d41586-026-00001-1')).toBeNull();
+    expect(springerFigureUrl('10.1021/jacs.6c01234')).toBeNull();
+  });
+  it('is the card image for Springer papers without one', () => {
+    expect(cardImage({ doi: '10.1038/s41557-026-01234-5', journal: 'natchem', toc_image_url: null })).toMatchObject({ derived: true, proxy: false });
   });
 });

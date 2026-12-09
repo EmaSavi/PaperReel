@@ -47,9 +47,12 @@ function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, ac
   const abbrev = journal?.abbrev ?? paper.journal;
   const accent = journal?.accent;
   const base = cardImage(paper);
-  const live = useLiveImage(paper, base.url === null);
+  const baseToc = useTocImage(base.url, { proxy: base.proxy });
+  // no image in the data (or the DOI-built one is not online): look it up live
+  const live = useLiveImage(paper, base.url === null || (!!base.derived && baseToc.failed));
+  const liveToc = useTocImage(live, { proxy: true });
   const img = live ? { url: live, proxy: true, light: true } : base;
-  const toc = useTocImage(img.url, { proxy: img.proxy });
+  const toc = live ? liveToc : baseToc;
   const [loaded, setLoaded] = useState(false);
   const [bursts, setBursts] = useState<Burst[]>([]);
   const imgRef = useRef<HTMLImageElement>(null);

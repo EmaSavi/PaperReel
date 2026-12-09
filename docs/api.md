@@ -107,11 +107,15 @@ response: {"cursor": 1234, "changes": [...same shape...], "has_more": false, "se
 ## Live graphical abstracts
 
 `GET /api/toc?doi=<doi>&journal=<id>` — for a paper the data has no image for, the card on screen (and the next few)
-asks here. The API looks up that one paper: the ACS image CDN for JACS / Org. Lett. / ACS Cent. Sci. (highest-numbered
-image of the article, probed with 1-byte range requests on image files only), then the PubMed Central open-access copy
+asks here. The API looks up that one paper: the ACS image CDN for JACS / Org. Lett. / ACS Cent. Sci. / J. Org. Chem. /
+ACS Catal. (highest-numbered image of the article; JOC and ACS Catal. file names carry one check character, found by
+trying 0-9a-z on the first image; probed with 1-byte range requests on image files only), then the PubMed Central open-access copy
 for every publisher (NCBI ID converter, then the article's file list in the AWS Open Data bucket `pmc-oa-opendata`).
 Answer `{"url": "<https URL>" | null}`; cached on disk (found 30 days, not found 6 hours; upstream errors are not cached).
 The browser hotlinks the URL (proxy fallback as for any image) and runs at most 3 lookups at a time.
+
+Springer Nature papers (Nature, Nat. Commun., Nat. Chem., …) need no lookup: the browser builds Figure 1's URL from the
+DOI (`…/MediaObjects/41467_2026_79308_Fig1_HTML.png`) and asks the API only when that figure is not online yet.
 
 ## Image proxy
 

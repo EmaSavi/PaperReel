@@ -54,3 +54,11 @@ def test_not_found_and_transient(make_client):
 
 def test_rejects_bad_doi(client):
     assert client.get("/api/toc", params={"doi": "https://evil.example.com/x"}).status_code == 400
+
+
+def test_joc_check_character(make_client):
+    calls = []
+    jb = "https://acs.silverchair-cdn.com/acs/content_public/journal/joceah/pap/10.1021_acs.joc.6c01992/1/jo-2026-01992b_"
+    c = make_client(mock_transport(acs_handler({f"{jb}0001.png", f"{jb}0002.svg"}, calls)))
+    r = c.get("/api/toc", params={"doi": "10.1021/acs.joc.6c01992", "journal": "joc"})
+    assert r.json() == {"url": f"{jb}0002.svg"}

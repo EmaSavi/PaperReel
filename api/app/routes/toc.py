@@ -27,6 +27,10 @@ router = APIRouter(prefix="/api")
 
 ACS_CDN = "https://acs.silverchair-cdn.com/acs/content_public/journal/"
 ACS_JOURNALS = {"jacs": ("jacsat", "ja"), "orglett": ("orlef7", "ol"), "acscentsci": ("acscii", "oc")}
+# JOC, ACS Catal.: file stem jo-2026-01992b (year, 5 digits, one unknown check character, found by trying 0-9a-z)
+ACS_CHECKED = {"joc": ("joceah", "jo"), "acscatal": ("accacs", "cs")}
+_CHECK_CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
+_ACS_NUM2 = re.compile(r"\.(\d)c(\d{5})$")
 ACS_MAX = 40
 ACS_BATCH = 8
 IDCONV = "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
@@ -53,6 +57,20 @@ def acs_base(journal: str, doi: str) -> str | None:
     return f"{ACS_CDN}{code}/pap/{doi.replace('/', '_', 1)}/1/{stem}{m.group(1)}_"
 
 
+def acs_checked_base(client: httpx.Client, journal: str, doi: str) -> str | None:
+    """`…/jo-2026-01992b_` for JOC / ACS Catal.: the check character is the one whose first image exists."""
+    spec, m = ACS_CHECKED.get(journal), _ACS_NUM2.search(doi)
+    if not spec or not m:
+        return None
+    code, stem = spec
+    prefix = f"{ACS_CDN}{code}/pap/{doi.replace('/', '_', 1)}/1/{stem}-202{m.group(1)}-{m.group(2)}"
+    urls = [f"{prefix}{c}_0001.{ext}" for c in _CHECK_CHARS for ext in ("png", "svg")]
+    for u, ok in zip(urls, _pool.map(lambda u: _exists(client, u), urls)):
+        if ok:
+            return u[: -len("0001.png")]
+    return None
+
+
 def _exists(client: httpx.Client, url: str) -> bool:
     try:
         with client.stream("GET", url, headers={"Range": "bytes=0-0", "Accept": "image/*"}) as r:
@@ -67,7 +85,7 @@ def _exists(client: httpx.Client, url: str) -> bool:
 
 def acs_toc(client: httpx.Client, journal: str, doi: str) -> str | None:
     """Highest-numbered image of the article (png or svg), probing ACS_BATCH numbers at a time in parallel."""
-    base = acs_base(journal, doi)
+    base = acs_base(journal, doi) if journal in ACS_JOURNALS else acs_checked_base(client, journal, doi)
     if not base:
         return None
     last = None
