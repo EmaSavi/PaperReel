@@ -114,6 +114,10 @@ for every publisher (NCBI ID converter, then the article's file list in the AWS 
 Answer `{"url": "<https URL>" | null}`; cached on disk (found 30 days, not found 6 hours; upstream errors are not cached).
 The browser hotlinks the URL (proxy fallback as for any image) and runs at most 3 lookups at a time.
 
+Then Cell Press (Chem): Crossref gives the article's PII, the graphical abstract is `ars.els-cdn.com/…/1-s2.0-<PII>-ga1.jpg`.
+Then the journal's own Bluesky account (ChemComm, Org. Chem. Front., Angewandte, Chemistry Europe, JACS; public
+AppView API, last ~800 posts, indexed for an hour): a post linking the paper carries its graphical abstract.
+
 Springer Nature papers (Nature, Nat. Commun., Nat. Chem., …) need no lookup: the browser builds Figure 1's URL from the
 DOI (`…/MediaObjects/41467_2026_79308_Fig1_HTML.png`) and asks the API only when that figure is not online yet.
 

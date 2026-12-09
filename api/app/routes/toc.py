@@ -35,6 +35,18 @@ ACS_MAX = 40
 ACS_BATCH = 8
 IDCONV = "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
 BUCKET = "https://pmc-oa-opendata.s3.amazonaws.com/"
+CROSSREF = "https://api.crossref.org/works/"
+ELS_CDN = "https://ars.els-cdn.com/content/image/1-s2.0-"
+# journals' own Bluesky accounts: their posts carry the graphical abstract and a link to the paper
+BSKY_FEED = "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed"
+BSKY_ACCOUNTS = {
+    "chemcomm": "chemcomm.rsc.org", "orgchemfront": "orgchemfront.rsc.org", "angew": "angewandtechemie.bsky.social",
+    "chemeurj": "chemistryeurope.bsky.social", "adsc": "chemistryeurope.bsky.social", "jacs": "jacs.acspublications.org",
+}
+BSKY_PAGES = 8          # 100 posts a page
+BSKY_TTL = 3600
+_BSKY_DOI = re.compile(r"10\.\d{4,9}/[a-z0-9][-._;()/:a-z0-9]*?(?=[/?#\s\"'<>]|$|/\d{5,})", re.I)
+_bsky: dict[str, tuple[float, dict[str, str]]] = {}
 FOUND_TTL = 30 * 86400
 MISS_TTL = 6 * 3600
 _DOI = re.compile(r"^10\.\d{4,9}/[-._;()/:a-z0-9]{1,200}$")
@@ -137,6 +149,66 @@ def pmc_image(client: httpx.Client, doi: str) -> str | None:
     return pmc_graphical_abstract(r.text) if r.status_code == 200 else None
 
 
+# ---- Cell Press (Elsevier) ----------------------------------------------------------------------------------------
+def cell_image(client: httpx.Client, doi: str) -> str | None:
+    """Cell journals: the graphical abstract is `ga1.jpg` under the article's PII (from Crossref)."""
+    if not doi.startswith("10.1016/"):
+        return None
+    r = _get(client, CROSSREF + doi, "application/json")
+    if r.status_code != 200:
+        return None
+    try:
+        alt = r.json()["message"].get("alternative-id", [])
+    except (ValueError, KeyError):
+        return None
+    pii = next((a for a in alt if re.fullmatch(r"S\d{4}[\dX]{12,13}", a)), None)
+    if not pii:
+        return None
+    for name in ("ga1.jpg", "gr1.jpg"):
+        if _exists(client, f"{ELS_CDN}{pii}-{name}"):
+            return f"{ELS_CDN}{pii}-{name}"
+    return None
+
+
+# ---- Bluesky -----------------------------------------------------------------------------------------------------
+def _post_index(feed: list[dict]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for it in feed:
+        post = it.get("post") or {}
+        rec, emb = post.get("record") or {}, post.get("embed") or {}
+        imgs = emb.get("images") or (emb.get("media") or {}).get("images") or []
+        img = (imgs[0].get("fullsize") if imgs else None) or (emb.get("external") or {}).get("thumb")
+        if not img or not str(img).startswith("https://cdn.bsky.app/"):
+            continue
+        links = [rec.get("text") or "", (emb.get("external") or {}).get("uri") or ""]
+        links += [f.get("uri") or "" for fa in rec.get("facets", []) for f in fa.get("features", [])]
+        for doi in {m.group(0).lower().rstrip(".") for m in _BSKY_DOI.finditer(" ".join(links))}:
+            out.setdefault(doi, img)
+    return out
+
+
+def bluesky_image(client: httpx.Client, journal: str, doi: str) -> str | None:
+    actor = BSKY_ACCOUNTS.get(journal)
+    if not actor:
+        return None
+    hit = _bsky.get(actor)
+    if not hit or time.time() - hit[0] > BSKY_TTL:
+        feed, cursor = [], None
+        for _ in range(BSKY_PAGES):
+            q = {"actor": actor, "limit": "100", "filter": "posts_no_replies"} | ({"cursor": cursor} if cursor else {})
+            r = _get(client, BSKY_FEED + "?" + urlencode(q), "application/json")
+            if r.status_code != 200:
+                break
+            d = r.json()
+            feed += d.get("feed", [])
+            cursor = d.get("cursor")
+            if not cursor:
+                break
+        hit = (time.time(), _post_index(feed))
+        _bsky[actor] = hit
+    return hit[1].get(doi)
+
+
 # ---- cache + route -----------------------------------------------------------------------------------------------
 def _cache_path(directory: str, doi: str) -> Path:
     return Path(directory) / "toc" / (hashlib.sha256(doi.encode()).hexdigest() + ".json")
@@ -164,7 +236,8 @@ def _store(directory: str, doi: str, url: str | None) -> None:
 
 
 def resolve(client: httpx.Client, journal: str, doi: str) -> str | None:
-    return acs_toc(client, journal, doi) or pmc_image(client, doi)
+    return (acs_toc(client, journal, doi) or cell_image(client, doi) or bluesky_image(client, journal, doi)
+            or pmc_image(client, doi))
 
 
 @router.get("/toc")

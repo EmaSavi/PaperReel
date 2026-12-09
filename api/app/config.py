@@ -25,6 +25,7 @@ DEFAULT_IMG_HOSTS = (
     "ars.els-cdn.com",
     "pubs.rsc.org",
     "pmc-oa-opendata.s3.amazonaws.com",
+    "cdn.bsky.app",
 )
 
 

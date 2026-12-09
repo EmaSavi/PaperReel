@@ -62,3 +62,28 @@ def test_joc_check_character(make_client):
     c = make_client(mock_transport(acs_handler({f"{jb}0001.png", f"{jb}0002.svg"}, calls)))
     r = c.get("/api/toc", params={"doi": "10.1021/acs.joc.6c01992", "journal": "joc"})
     assert r.json() == {"url": f"{jb}0002.svg"}
+
+
+def test_cell_graphical_abstract_from_pii(make_client):
+    ga = "https://ars.els-cdn.com/content/image/1-s2.0-S2451929426004316-ga1.jpg"
+
+    def h(req: httpx.Request):
+        if req.url.host == "api.crossref.org":
+            return httpx.Response(200, json={"message": {"alternative-id": ["S2451929426004316"]}})
+        return httpx.Response(206 if str(req.url) == ga else 404)
+
+    c = make_client(mock_transport(h))
+    assert c.get("/api/toc", params={"doi": "10.1016/j.chempr.2026.103365", "journal": "chem"}).json() == {"url": ga}
+
+
+def test_bluesky_post_index():
+    from app.routes.toc import _post_index
+
+    img = "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:x/bafy"
+    feed = [{"post": {
+        "record": {"text": "Hot article https://doi.org/10.1039/d6qo…", "facets": [
+            {"features": [{"uri": "https://pubs.rsc.org/qo/article/doi/10.1039/d6qo01524g/1390000/Enantioselective"}]}]},
+        "embed": {"images": [{"fullsize": img}]}}},
+        {"post": {"record": {"text": "no image 10.1039/d6qo09999a"}, "embed": {}}}]
+    idx = _post_index(feed)
+    assert idx["10.1039/d6qo01524g"] == img and "10.1039/d6qo09999a" not in idx
