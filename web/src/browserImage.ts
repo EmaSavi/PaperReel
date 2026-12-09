@@ -15,10 +15,10 @@ export function orgsynFigureUrl(doi: string): string | null {
 
 /**
  * Image for a card: the pipeline's graphical abstract (proxy fallback allowed) or a browser-only one.
- * `light`: black line drawing on a transparent background, shown on white (Org. Synth. GIFs).
+ * `light`: shown on a white background, like the journal page (every image: transparent schemes, Org. Synth. GIFs).
  */
 export function cardImage(p: { doi: string; journal: string; toc_image_url: string | null }): { url: string | null; proxy: boolean; light: boolean } {
-  if (p.toc_image_url) return { url: p.toc_image_url, proxy: true, light: false };
+  if (p.toc_image_url) return { url: p.toc_image_url, proxy: true, light: true };
   if (p.journal === 'orgsyn') return { url: orgsynFigureUrl(p.doi), proxy: false, light: true };
   return { url: null, proxy: false, light: false };
 }

@@ -17,7 +17,7 @@ from . import chemfilter, crossref, openalex, rss
 from .config import PIPELINE_ROOT, Journal, Publisher, load_journals, load_publishers
 from .http import HttpClient
 from .models import Work
-from .pagefetch import PageInfo, fetch_page, load_attempts, save_attempts
+from .pagefetch import PageInfo, fetch_page, foreign_figure, load_attempts, save_attempts
 from .select import cap_abstract, choose_abstract, choose_date, iso_z, pick_feed_image, pick_page_image
 from .store import atomic_write_text, load_existing, merge_paper, normalize_paper, read_text, write_output
 from .textclean import clean_title, exclusion_reason, journal_rule_reason
@@ -28,6 +28,8 @@ CHEM_RECHECK_DAYS = 14        # keyword-excluded papers are re-evaluated for thi
 BACKFILL_PER_RUN = 4          # journals whose archive is filled per run (spreads Crossref/OpenAlex/page load)
 CROSSREF_BUDGET_S = 300       # per-journal time budget for Crossref paging (partial result + note when exceeded)
 MULTI_FEED_PUBLISHERS = {"acs", "cell"}   # use every listed feed (asap + currentIssue / inpress + current)
+PAGE_RETRY_DAYS = 10         # a page without an image is fetched again while the paper is this young
+PAGE_RETRY_HOURS = 12        # ... at most this often (new Nature articles get their figures hours later)
 
 
 @dataclass
@@ -202,6 +204,21 @@ def save_excluded(path, excluded: dict[str, dict], cutoff: str) -> None:
     atomic_write_text(path, json.dumps(kept, ensure_ascii=False, indent=1) + "\n")
 
 
+def page_due(doi: str, paper_date: str, attempts: dict[str, str], now: dt.datetime) -> bool:
+    """Fetch the landing page? Never tried: yes. Tried without an image: again every PAGE_RETRY_HOURS while the paper
+    is younger than PAGE_RETRY_DAYS (the first visit can come before the figures are online)."""
+    last = attempts.get(doi)
+    if not last:
+        return True
+    if paper_date < (now.date() - dt.timedelta(days=PAGE_RETRY_DAYS)).isoformat():
+        return False
+    try:
+        t = dt.datetime.fromisoformat(last.replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    return now - t >= dt.timedelta(hours=PAGE_RETRY_HOURS)
+
+
 # ------------------------------------------------------------------ per-journal pipeline
 def process_journal(
     j: Journal, pub: Publisher, client: HttpClient, existing: dict[str, dict], attempts: dict[str, str],
@@ -216,6 +233,14 @@ def process_journal(
     retention_cutoff = (now.date() - dt.timedelta(days=retention)).isoformat()
     chem = j.scope == "chemistry"
     recheck_cutoff = (now.date() - dt.timedelta(days=CHEM_RECHECK_DAYS)).isoformat()
+
+    if pub.page_fetch:  # a related article's thumbnail taken for this paper's figure: drop it, fetch the page again
+        wrong = [d for d, p in existing.items() if p["journal"] == j.id and foreign_figure(p["toc_image_url"], d)]
+        for d in wrong:
+            existing[d]["toc_image_url"] = existing[d]["image_source"] = None
+            attempts.pop(d, None)
+        if wrong:
+            st.notes.append(f"{len(wrong)} wrong figures dropped")
 
     feed = discover_feed(client, j, pub, st.notes) if "rss" in pub.discovery and j.rss else []
     crw = discover_crossref(client, j, since, st.notes, crossref_budget) if "crossref" in pub.discovery else []
@@ -273,7 +298,7 @@ def process_journal(
         recent = p["date"] >= lookback
         no_image = pub.page_fetch and not p["toc_image_url"]
         if (recent and (not p["topics"] or not p["abstract"] or no_image)) or (
-                no_image and use_pages and doi not in attempts):
+                no_image and use_pages and page_due(doi, p["date"], attempts, now)):
             cands[doi] = Cand(doi, existing=p)
 
     if use_openalex:
@@ -307,11 +332,12 @@ def process_journal(
 
     if use_pages and pub.page_fetch:
         n = 0
-        for doi, c in sorted(cands.items()):
+        for doi, c in sorted(cands.items(), key=lambda kv: (kv[0] in attempts, kv[0])):  # never-tried pages first
             if n >= max_pages:
                 st.notes.append(f"page cap {max_pages} reached")
                 break
-            if (c.existing and c.existing["toc_image_url"]) or doi in attempts:
+            if (c.existing and c.existing["toc_image_url"]) or not page_due(
+                    doi, c.existing["date"] if c.existing else now.date().isoformat(), attempts, now):
                 continue
             info = fetch_page(client, doi)
             n += 1

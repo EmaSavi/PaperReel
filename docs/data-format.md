@@ -55,8 +55,11 @@ Rules:
   (low-volume journals kept longer, e.g. Org. Synth. 1095 days).
 - Backfill: the first time a journal is ingested (or its archive gets longer), Crossref discovery runs once over
   its whole archive window; `pipeline/state/backfill.json` records what is done. At most 4 journals per run.
-- Page images (Nature, Science): every stored paper without an image whose page was never tried gets one page fetch,
-  whatever its age (within the page cap per run); `pipeline/state/page_attempts.json` makes it once per DOI.
+- Page images (Nature, Science): every stored paper without an image whose page was never tried gets a page fetch,
+  whatever its age (within the page cap per run); a page without an image is fetched again every 12 h while the
+  paper is younger than 10 days (new articles get their figures later). `pipeline/state/page_attempts.json` keeps
+  the last try per DOI. Springer Nature thumbnails of other articles (related content, `art%3A<other doi>`) are
+  never taken as the paper's figure.
 - `date` prefers Crossref published-online (ChemRxiv: `posted`) over the feed pubDate, because some feeds
   (Wiley issue articles, ACS currentIssue) carry the issue date.
 - Generalist journals (`scope: chemistry`) only contain papers that passed the chemistry filter; Nature = research

@@ -14,7 +14,7 @@ describe('browser-only images', () => {
       proxy: false,
       light: true,
     });
-    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: 'https://pubs.acs.org/a.gif' })).toEqual({ url: 'https://pubs.acs.org/a.gif', proxy: true, light: false });
+    expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: 'https://pubs.acs.org/a.gif' })).toEqual({ url: 'https://pubs.acs.org/a.gif', proxy: true, light: true });
     expect(cardImage({ doi: '10.1021/x', journal: 'jacs', toc_image_url: null })).toEqual({ url: null, proxy: false, light: false });
   });
 });

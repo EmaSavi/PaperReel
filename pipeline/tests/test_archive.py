@@ -96,3 +96,54 @@ def test_old_archive_papers_get_a_page_image_once(monkeypatch):
     ingest.process_journal(j, pub, object(), existing, attempts, now=NOW, days=3, retention=90, use_openalex=False,
                            use_pages=True, max_pages=10)
     assert fetched == []
+
+
+def test_related_article_thumbnails_are_not_this_papers_figure():
+    from paperreels_pipeline.pagefetch import figure_images, foreign_figure
+
+    own = "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41467-026-1/MediaObjects/41467_2026_1_Fig1_HTML.png"
+    other = "https://media.springernature.com/w215h120/springer-static/image/art%3A10.1038%2Fs41467-022-29466-3/MediaObjects/41467_2022_29466_Fig1_HTML.png"
+    assert foreign_figure(other, "10.1038/s41467-026-1") and not foreign_figure(own, "10.1038/s41467-026-1")
+    assert not foreign_figure("https://www.science.org/cms/x.gif", "10.1126/science.1")
+    html = f'<aside><img src="{other}"></aside><figure><img src="{own}"></figure>'
+    assert figure_images(html, None, "10.1038/s41467-026-1") == [own]
+    assert figure_images(f'<aside><img src="{other}"></aside>', None, "10.1038/s41467-026-1") == []
+
+
+def test_page_retry_while_young():
+    from paperreels_pipeline.ingest import page_due
+
+    a = {"x": "2026-12-07T00:00:00Z"}  # 12 h before NOW
+    assert page_due("new", "2026-12-07", a, NOW)
+    assert page_due("x", "2026-12-06", a, NOW)                                   # young, 12 h ago: again
+    assert not page_due("x", "2026-12-06", {"x": "2026-12-07T06:00:00Z"}, NOW)    # 6 h ago: wait
+    assert not page_due("x", "2026-11-20", a, NOW)                               # too old: once is enough
+
+
+def test_wrong_figure_dropped_and_young_page_retried(monkeypatch):
+    from paperreels_pipeline import ingest
+    from paperreels_pipeline.config import Journal, Publisher
+    from paperreels_pipeline.pagefetch import PageInfo
+    from paperreels_pipeline.store import normalize_paper
+
+    j = Journal(id="natcommun", name="NC", publisher="nature", issn_e="2041-1723")
+    pub = Publisher("nature", ["crossref"], "page", ["rss", "page", "openalex"], True)
+    monkeypatch.setattr(ingest.crossref, "fetch_indexed_since", lambda *a, **k: ([], None))
+    own = "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41467-026-{}/MediaObjects/Fig1_HTML.png"
+    monkeypatch.setattr(ingest, "fetch_page", lambda client, doi: PageInfo(doi, ok=True, figure_imgs=[own.format(doi[-1])]))
+    wrong = own.format("9").replace("026-9", "022-9")
+    existing = {
+        "10.1038/s41467-026-1": dict(paper("10.1038/s41467-026-1", "natcommun", "2026-12-06"), toc_image_url=wrong,
+                                     image_source="page"),
+        "10.1038/s41467-026-2": paper("10.1038/s41467-026-2", "natcommun", "2026-12-06"),
+        "10.1038/s41467-026-3": paper("10.1038/s41467-026-3", "natcommun", "2026-12-06"),
+    }
+    existing = {d: normalize_paper(dict(p, topics=["t"], abstract="a")) for d, p in existing.items()}
+    attempts = {"10.1038/s41467-026-1": "2026-12-06T01:00:00Z", "10.1038/s41467-026-2": "2026-12-06T01:00:00Z",
+                "10.1038/s41467-026-3": "2026-12-07T09:00:00Z"}  # 3: tried 3 h ago, not yet
+    st = ingest.process_journal(j, pub, object(), existing, attempts, now=NOW, days=3, retention=90,
+                                use_openalex=False, use_pages=True, max_pages=10)
+    assert existing["10.1038/s41467-026-1"]["toc_image_url"] == own.format("1")
+    assert existing["10.1038/s41467-026-2"]["toc_image_url"] == own.format("2")
+    assert existing["10.1038/s41467-026-3"]["toc_image_url"] is None
+    assert "1 wrong figures dropped" in st.notes

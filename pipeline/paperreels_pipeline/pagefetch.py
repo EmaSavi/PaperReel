@@ -5,7 +5,7 @@ import json
 import os
 import re
 from dataclasses import dataclass, field
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 from bs4 import BeautifulSoup
 
@@ -30,14 +30,27 @@ class PageInfo:
     transient: bool = False  # transport failure: worth retrying later
 
 
-def figure_images(html_text: str, base_url: str | None) -> list[str]:
-    """Image URLs inside the article, best first (Springer Nature Fig1/Figa HTML renditions first)."""
+_ART_DOI = re.compile(r"art%3A(10\.\d{4,9}%2F[^/?#]+)", re.I)
+
+
+def foreign_figure(url: str | None, doi: str) -> bool:
+    """A Springer Nature image of ANOTHER article (related-article thumbnails on the page): its URL names the
+    article as `art%3A<doi>`; images that name no article are not judged."""
+    m = _ART_DOI.search(url or "")
+    return bool(m) and unquote(m.group(1)).lower() != doi.lower()
+
+
+def figure_images(html_text: str, base_url: str | None, doi: str | None = None) -> list[str]:
+    """Image URLs inside the article, best first (Springer Nature Fig1/Figa HTML renditions first).
+    With `doi`, images of other articles (related-content thumbnails) are left out."""
     soup = BeautifulSoup(html_text, "html.parser")
     urls: list[str] = []
 
     def add(u):
         if u and not u.startswith("data:"):
             u = urljoin(base_url, u.strip().split(" ")[0]) if base_url else u
+            if doi and foreign_figure(u, doi):
+                return
             if u not in urls:
                 urls.append(u)
 
@@ -77,7 +90,7 @@ def parse_page_info(doi: str, status: int, headers: dict, text: str, final_url: 
         return PageInfo(doi, error=pm.error)
     return PageInfo(
         doi, ok=True, og_image=pm.og_image, twitter_image=pm.twitter_image,
-        figure_imgs=figure_images(text, final_url),
+        figure_imgs=figure_images(text, final_url, doi),
         abstract=pm.dc_description or pm.citation_abstract,
         subjects=_subjects(text, pm.subjects),
     )
