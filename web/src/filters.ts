@@ -1,3 +1,4 @@
+import { cardImage } from './browserImage';
 import { authorKey, foldWords, sameAuthor } from './authors';
 import type { DayEntry, Paper } from './types';
 
@@ -164,7 +165,7 @@ export function matchesPaper(p: Paper, f: Filters, r: DateRange): boolean {
   return (
     matchesJournals(p.journal, f) &&
     dateInRange(p.date, r) &&
-    (!f.onlyImages || p.toc_image_url !== null) &&
+    (!f.onlyImages || cardImage(p).url !== null) &&
     matchesKeywords(p, f) &&
     matchesAuthors(p, f)
   );
@@ -233,7 +234,8 @@ export function sortPapers(papers: readonly Paper[], mode: SortMode, seed: numbe
   if (mode === 'random') return shuffleSeeded(papers, seed);
   const newest = [...papers].sort((a, b) => onlineTs(b) - onlineTs(a));
   if (mode === 'newest') return newest;
-  return [...interleaveByJournal(newest.filter((p) => p.toc_image_url)), ...interleaveByJournal(newest.filter((p) => !p.toc_image_url))];
+  const hasImage = (p: Paper) => cardImage(p).url !== null;
+  return [...interleaveByJournal(newest.filter(hasImage)), ...interleaveByJournal(newest.filter((p) => !hasImage(p)))];
 }
 
 export interface PrepareOptions {
