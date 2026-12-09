@@ -9,6 +9,13 @@ import { apiReachable, imgProxyUrl } from '../api';
 export function useTocImage(url: string | null, { proxy = true }: { proxy?: boolean } = {}): { src: string | null; failed: boolean; onError: () => void } {
   const [via, setVia] = useState<'direct' | 'proxy'>('direct');
   const [failed, setFailed] = useState(!url);
+  const [prevUrl, setPrevUrl] = useState(url);
+  if (prevUrl !== url) {
+    // a new URL (e.g. found live after the card mounted): start over
+    setPrevUrl(url);
+    setVia('direct');
+    setFailed(!url);
+  }
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;

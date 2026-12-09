@@ -54,6 +54,7 @@ production via `DATABASE_URL`. Tables are created at startup (no migration tool 
 | DELETE | `/api/me/admin/users/{id}` | Bearer, admin user | → 204; 400 for your own account |
 | GET | `/api/me/invites` | Bearer, admin user | → `{invites: [{id, note, created_at, expires_at, used_at, used_by, status}]}` (codes are never shown again) |
 | GET | `/api/img?u=<url-encoded>` | – | proxied image (see below) |
+| GET | `/api/toc?doi=<doi>&journal=<id>` | – | `{"url": …}` graphical abstract found live (see below) |
 
 Usernames: 3-30 of `a-z 0-9 . _ -` (stored lower case, not starting with a symbol). Passwords: 8-128 characters,
 hashed with scrypt.
@@ -102,6 +103,15 @@ response: {"cursor": 1234, "changes": [...same shape...], "has_more": false, "se
 - Client (web) keeps `{cursor, last_pushed_at}` per account in localStorage, pushes records whose
   `updated_at > last_pushed_at`, syncs on start, on `visibilitychange` → visible, 3 s after local changes,
   and every 5 minutes while visible; works fully offline and catches up later.
+
+## Live graphical abstracts
+
+`GET /api/toc?doi=<doi>&journal=<id>` — for a paper the data has no image for, the card on screen (and the next few)
+asks here. The API looks up that one paper: the ACS image CDN for JACS / Org. Lett. / ACS Cent. Sci. (highest-numbered
+image of the article, probed with 1-byte range requests on image files only), then the PubMed Central open-access copy
+for every publisher (NCBI ID converter, then the article's file list in the AWS Open Data bucket `pmc-oa-opendata`).
+Answer `{"url": "<https URL>" | null}`; cached on disk (found 30 days, not found 6 hours; upstream errors are not cached).
+The browser hotlinks the URL (proxy fallback as for any image) and runs at most 3 lookups at a time.
 
 ## Image proxy
 

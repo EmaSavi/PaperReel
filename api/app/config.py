@@ -24,6 +24,7 @@ DEFAULT_IMG_HOSTS = (
     "www.cell.com",
     "ars.els-cdn.com",
     "pubs.rsc.org",
+    "pmc-oa-opendata.s3.amazonaws.com",
 )
 
 

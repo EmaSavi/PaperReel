@@ -1,3 +1,4 @@
+import { prefetchLiveImage } from '../liveImage';
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { PaperActions } from '../actions';
 import type { DataClient } from '../data';
@@ -240,7 +241,9 @@ export const Feed = forwardRef<FeedHandle, Props>(function Feed({ client, index,
   const preloaded = useRef(new Map<string, HTMLImageElement>());
   useEffect(() => {
     for (let k = 1; k <= PRELOAD_AHEAD; k++) {
-      const url = papers[cur + k]?.toc_image_url;
+      const next = papers[cur + k];
+      if (next) prefetchLiveImage(next);
+      const url = next?.toc_image_url;
       if (!url || preloaded.current.has(url)) continue;
       const img = new Image();
       img.referrerPolicy = 'no-referrer';

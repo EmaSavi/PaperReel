@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 
 from .config import VERSION, Settings
 from .db import init_db, make_engine, make_sessionmaker
-from .routes import admin, auth, img, me, sync
+from .routes import admin, auth, img, me, sync, toc
 from .routes.img import USER_AGENT, Cache
 from .security import RateLimiter
 
@@ -47,7 +47,7 @@ def create_app(settings: Settings | None = None, transport: httpx.BaseTransport 
     def health():
         return {"ok": True, "version": VERSION}
 
-    for r in (auth.router, me.router, sync.router, admin.router, img.router):
+    for r in (auth.router, me.router, sync.router, admin.router, img.router, toc.router):
         app.include_router(r)
     return app
 

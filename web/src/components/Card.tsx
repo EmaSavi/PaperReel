@@ -4,6 +4,7 @@ import { haptic } from '../download';
 import { cardImage } from '../browserImage';
 import { categorize, categoryColor, categoryLabel, categoryShort } from '../categories';
 import { useTocImage } from '../hooks/useTocImage';
+import { useLiveImage } from '../liveImage';
 import { cardChips, formatAuthors, relativeDate } from '../format';
 import type { JournalInfo, Paper } from '../types';
 import { ActionRail } from './ActionRail';
@@ -45,7 +46,9 @@ interface Burst {
 function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, actions, onOpenAbstract, onLeave, onLeft, onSeen }: Props) {
   const abbrev = journal?.abbrev ?? paper.journal;
   const accent = journal?.accent;
-  const img = cardImage(paper);
+  const base = cardImage(paper);
+  const live = useLiveImage(paper, base.url === null);
+  const img = live ? { url: live, proxy: true, light: true } : base;
   const toc = useTocImage(img.url, { proxy: img.proxy });
   const [loaded, setLoaded] = useState(false);
   const [bursts, setBursts] = useState<Burst[]>([]);
