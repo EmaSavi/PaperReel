@@ -182,8 +182,10 @@ def _post_index(feed: list[dict]) -> dict[str, str]:
             continue
         links = [rec.get("text") or "", (emb.get("external") or {}).get("uri") or ""]
         links += [f.get("uri") or "" for fa in rec.get("facets", []) for f in fa.get("features", [])]
-        for doi in {m.group(0).lower().rstrip(".") for m in _BSKY_DOI.finditer(" ".join(links))}:
-            out.setdefault(doi, img)
+        dois = {m.group(0).lower().rstrip(".") for m in _BSKY_DOI.finditer(" ".join(links))}
+        dois = {d for d in dois if not any(o != d and o.startswith(d) for o in dois)}  # "10.1039/d6qo..." in the text
+        if len(dois) == 1:  # a post about several papers says nothing about which image is whose
+            out.setdefault(dois.pop(), img)
     return out
 
 

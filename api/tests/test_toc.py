@@ -84,6 +84,8 @@ def test_bluesky_post_index():
         "record": {"text": "Hot article https://doi.org/10.1039/d6qo…", "facets": [
             {"features": [{"uri": "https://pubs.rsc.org/qo/article/doi/10.1039/d6qo01524g/1390000/Enantioselective"}]}]},
         "embed": {"images": [{"fullsize": img}]}}},
-        {"post": {"record": {"text": "no image 10.1039/d6qo09999a"}, "embed": {}}}]
+        {"post": {"record": {"text": "no image 10.1039/d6qo09999a"}, "embed": {}}},
+        {"post": {"record": {"text": "Two papers: 10.1039/d6qo01111a and 10.1039/d6qo02222b"}, "embed": {"images": [{"fullsize": img}]}}}]
     idx = _post_index(feed)
     assert idx["10.1039/d6qo01524g"] == img and "10.1039/d6qo09999a" not in idx
+    assert "10.1039/d6qo01111a" not in idx and "10.1039/d6qo02222b" not in idx
