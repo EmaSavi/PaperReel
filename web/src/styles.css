@@ -384,6 +384,11 @@ a {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+li.card__cat {
+  color: color-mix(in srgb, var(--cat) 75%, white);
+  background: color-mix(in srgb, var(--cat) 22%, transparent);
+  font-weight: 600;
+}
 
 /* ---- skeleton & states ------------------------------------------------- */
 .skeleton {

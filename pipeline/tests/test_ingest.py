@@ -32,7 +32,7 @@ def test_clean_title():
 
 # ---------- exclusion ----------
 def test_exclusion_rules():
-    for t in ["Issue Information", "Cover Picture", "Frontispiece", "Correction to “Foo”", "Correction: Foo",
+    for t in ["Issue Information", "Issue Publication Information", "Issue Editorial Masthead", "Contents list", "Cover Picture", "Frontispiece", "Correction to “Foo”", "Correction: Foo",
               "Erratum: x", "Retraction of x", "Expression of Concern: x", "Editorial", "Masthead",
               "Table of Contents", "News Spotlights, powered by C&EN", "Author Correction: Foo", "Inside Back Cover"]:
         assert exclusion_reason(t, "10.1/x") is not None, t

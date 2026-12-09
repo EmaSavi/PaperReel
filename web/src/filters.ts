@@ -1,5 +1,6 @@
 import { cardImage } from './browserImage';
 import { authorKey, foldWords, sameAuthor } from './authors';
+import { CATEGORY_IDS, categorize, categoryShort } from './categories';
 import type { DayEntry, Paper } from './types';
 
 export type RangePreset = 'today' | '7d' | '30d' | 'custom';
@@ -21,11 +22,13 @@ export interface Filters {
   exclude: string[];
   /** Followed authors / group leaders (any may match). Empty = everything. */
   authors: string[];
+  /** Research areas (categories.ts ids, any may match). Empty = everything. */
+  categories: string[];
   onlyImages: boolean;
   sort: SortMode;
 }
 
-export const DEFAULT_FILTERS: Filters = { journals: [], range: '7d', from: null, to: null, include: [], exclude: [], authors: [], onlyImages: false, sort: 'images' };
+export const DEFAULT_FILTERS: Filters = { journals: [], range: '7d', from: null, to: null, include: [], exclude: [], authors: [], categories: [], onlyImages: false, sort: 'images' };
 
 /**
  * An empty journal selection means "the catalog's default journals" (journals.yaml `default: true`),
@@ -161,13 +164,20 @@ export function matchesAuthors(p: Paper, f: Pick<Filters, 'authors'>): boolean {
   });
 }
 
+export function matchesCategories(p: Paper, f: Pick<Filters, 'categories'>): boolean {
+  if (!f.categories?.length) return true;
+  const cats = categorize(p);
+  return f.categories.some((c) => cats.includes(c));
+}
+
 export function matchesPaper(p: Paper, f: Filters, r: DateRange): boolean {
   return (
     matchesJournals(p.journal, f) &&
     dateInRange(p.date, r) &&
     (!f.onlyImages || cardImage(p).url !== null) &&
     matchesKeywords(p, f) &&
-    matchesAuthors(p, f)
+    matchesAuthors(p, f) &&
+    matchesCategories(p, f)
   );
 }
 
@@ -311,6 +321,7 @@ export function normalizeFilters(raw: unknown): Filters {
     include: cleanTerms(o.include),
     exclude: cleanTerms(o.exclude),
     authors: cleanTerms(o.authors),
+    categories: Array.isArray(o.categories) ? [...new Set(o.categories.filter((c): c is string => typeof c === 'string' && CATEGORY_IDS.has(c)))] : [],
     onlyImages: o.onlyImages === true,
     sort,
   };
@@ -327,6 +338,7 @@ export function filtersKey(f: Filters): string {
     lowerSorted(f.include),
     lowerSorted(f.exclude),
     lowerSorted(f.authors),
+    [...(f.categories ?? [])].sort(),
     f.onlyImages,
     f.sort,
   ]);
@@ -338,6 +350,7 @@ export function summarizeFilters(f: Filters, journalName: (id: string) => string
   if (f.include.length) out.push(`Keywords: ${f.include.join(', ')}`);
   if (f.exclude.length) out.push(`Excluding: ${f.exclude.join(', ')}`);
   if (f.authors.length) out.push(`Authors: ${f.authors.length}`);
+  if (f.categories?.length) out.push(f.categories.length <= 2 ? f.categories.map(categoryShort).join(', ') : `${f.categories.length} categories`);
   if (f.onlyImages) out.push('With graphical abstract');
   if (f.journals.length) out.push(f.journals.length <= 2 ? f.journals.map(journalName).join(', ') : `${f.journals.length} journals`);
   out.push(f.range === 'today' ? 'Today' : f.range === '7d' ? '7 days' : f.range === '30d' ? '30 days' : 'Custom dates');

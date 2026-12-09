@@ -52,7 +52,7 @@ def clean_title(raw: str | None) -> str:
 
 _EXCLUDE_RE = re.compile(
     r"^\s*(?:"
-    r"issue information|cover picture|cover profile|cover feature|cover image|cover art|frontispiece|"
+    r"issue information|issue publication information|issue editorial masthead|contents list\b|cover picture|cover profile|cover feature|cover image|cover art|frontispiece|"
     r"(?:inside |outside )?(?:front |back )?cover\b|graphical contents|"
     r"correction to\b|correction:|correction$|corrigendum|erratum|errata|"
     r"(?:author|publisher|addition|expression) correction|"

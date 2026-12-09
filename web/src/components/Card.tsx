@@ -1,7 +1,8 @@
-import { memo, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react';
 import type { PaperActions } from '../actions';
 import { haptic } from '../download';
 import { cardImage } from '../browserImage';
+import { categorize, categoryColor, categoryLabel, categoryShort } from '../categories';
 import { useTocImage } from '../hooks/useTocImage';
 import { cardChips, formatAuthors, relativeDate } from '../format';
 import type { JournalInfo, Paper } from '../types';
@@ -182,7 +183,8 @@ function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, ac
   };
 
   const fallback = toc.failed;
-  const chips = cardChips(paper);
+  const cats = categorize(paper);
+  const chips = cardChips(paper, Math.max(1, 4 - cats.length));
   const authors = formatAuthors(paper.authors);
 
   const stop = (e: MouseEvent) => e.stopPropagation();
@@ -234,8 +236,13 @@ function CardImpl({ paper, journal, now, saved, leaving, entering, trackSeen, ac
         <h2 className={`card__title${fallback ? ' sr-only' : ''}`}>{paper.title}</h2>
         {authors && <p className="card__authors">{authors}</p>}
         {paper.abstract && <p className="card__teaser">{paper.abstract}</p>}
-        {chips.length > 0 && (
+        {chips.length + cats.length > 0 && (
           <ul className="card__chips">
+            {cats.map((c) => (
+              <li key={`cat:${c}`} className="card__cat" style={{ '--cat': categoryColor(c) } as CSSProperties} title={categoryLabel(c)}>
+                {categoryShort(c)}
+              </li>
+            ))}
             {chips.map((c) => (
               <li key={c}>{c}</li>
             ))}

@@ -540,6 +540,8 @@ def run(
     excluded = load_excluded(sdir / "excluded.json")
     clog: list[dict] = []
     existing = load_existing(out_dir)
+    for d in [d for d, p in existing.items() if exclusion_reason(p.get("title"), d)]:  # rules added later
+        del existing[d]
     backfill_path = sdir / "backfill.json"
     backfilled = load_backfill(backfill_path)
     todo = backfill_queue(journal_ids, by_id, backfilled, existing, retention, now)[:BACKFILL_PER_RUN]

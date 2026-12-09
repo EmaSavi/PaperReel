@@ -7,6 +7,7 @@ import type { Availability } from '../hooks/useAvailableJournals';
 import { useMatchCount } from '../hooks/useMatchCount';
 import type { FeedIndex } from '../types';
 import { DEFAULT_FEED_ID, seenCount, userStore, type FeedRecord, type UserData } from '../userdata';
+import { CATEGORIES } from '../categories';
 import { ChipsInput } from './ChipsInput';
 import { accentStyle } from './JournalChip';
 import { Sheet } from './Sheet';
@@ -45,6 +46,10 @@ export function SettingsSheet(p: Props) {
   const store = userStore();
   const journals = index?.journals ?? [];
   const toggle = (id: string) => onChange({ ...filters, journals: filters.journals.includes(id) ? filters.journals.filter((j) => j !== id) : [...filters.journals, id] });
+  const toggleCategory = (id: string) => {
+    const cur = filters.categories ?? [];
+    onChange({ ...filters, categories: cur.includes(id) ? cur.filter((c) => c !== id) : [...cur, id] });
+  };
   const today = utcDateString(new Date());
   const setRange = (range: RangePreset) => onChange(range === 'custom' ? toCustom(filters, new Date()) : { ...filters, range });
   const match = useMatchCount(client, index, filters, open);
@@ -126,6 +131,20 @@ export function SettingsSheet(p: Props) {
         <h3 className="sheet__label">Authors &amp; groups to follow</h3>
         <ChipsInput label="Authors to follow" values={filters.authors} onChange={(authors) => onChange({ ...filters, authors })} placeholder="J. Q. Smith, Jane Smith…" />
         <p className="sheet__hint">Matches last name + first initial anywhere in the author list.</p>
+
+        <h3 className="sheet__label">Categories</h3>
+        <div className="chip-grid" role="group" aria-label="Categories">
+          {CATEGORIES.map((c) => {
+            const on = (filters.categories ?? []).includes(c.id);
+            return (
+              <button key={c.id} type="button" className={`jchip${on ? ' is-on' : ''}`} style={accentStyle(c.color)} aria-pressed={on} onClick={() => toggleCategory(c.id)}>
+                <span className="jchip__dot" />
+                <span className="jchip__name">{c.label}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="sheet__hint">Assigned automatically from title, abstract and keywords; a paper can be in several. Any selected category matches; none selected shows everything.</p>
 
         <label className="switch-row">
           <span>Only with graphical abstract</span>
