@@ -13,7 +13,7 @@ import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import chemfilter, crossref, openalex, pmc, rss
+from . import acscdn, chemfilter, crossref, openalex, pmc, rss
 from .config import PIPELINE_ROOT, Journal, Publisher, load_journals, load_publishers
 from .http import HttpClient
 from .models import Work
@@ -33,6 +33,7 @@ PAGE_RETRY_HOURS = 12        # ... at most this often (new Nature articles get t
 PMC_LOOKUPS_PER_RUN = 400    # DOIs sent to the PMC ID converter per journal and run
 PMC_PAGES_PER_RUN = 60       # PMC article pages per journal and run (1 s apart)
 PMC_RETRY_HOURS = 24         # a paper not (yet) in PMC is looked up again after this long
+ACS_CDN_PER_RUN = 50         # papers per journal and run whose TOC graphic is looked up on ACS's image CDN
 
 
 @dataclass
@@ -44,6 +45,7 @@ class Cand:
     page: PageInfo | None = None
     existing: dict | None = None
     pmc_image: str | None = None
+    cdn_image: str | None = None
 
 
 @dataclass
@@ -152,6 +154,8 @@ def build_record(c: Cand, j: Journal, pub: Publisher, now: dt.datetime) -> dict:
     elif pub.image == "page" and c.page and c.page.ok:
         image = pick_page_image(c.page.og_image, c.page.twitter_image, c.page.figure_imgs)
         image_source = "page" if image else None
+    if not image and c.cdn_image:
+        image, image_source = c.cdn_image, "cdn"
     if not image and c.pmc_image:
         image, image_source = c.pmc_image, "pmc"
 
@@ -225,6 +229,36 @@ def page_due(doi: str, paper_date: str, attempts: dict[str, str], now: dt.dateti
     return now - t >= dt.timedelta(hours=PAGE_RETRY_HOURS)
 
 
+def acs_fill(client: HttpClient, j: Journal, cands: dict[str, Cand], existing: dict[str, dict],
+             attempts: dict[str, str], now: dt.datetime, notes: list[str]) -> int:
+    """TOC graphics from ACS's image CDN (acscdn) for papers the ASAP feed did not give one, newest first; a paper whose
+    images are not online yet is tried again like a page (`page_due`, key `acs:<doi>`)."""
+    todo: dict[str, str] = {}
+    for doi, c in cands.items():
+        if not (c.existing and c.existing["toc_image_url"]) and not (c.feed and c.feed.images):
+            todo[doi] = c.existing["date"] if c.existing else now.date().isoformat()
+    for doi, p in existing.items():
+        if p["journal"] == j.id and doi not in todo and doi not in cands and not p["toc_image_url"]:
+            todo[doi] = p["date"]
+    dois = sorted((d for d in todo if acscdn.image_base(j.id, d) and page_due("acs:" + d, todo[d], attempts, now)),
+                  key=lambda d: todo[d], reverse=True)
+    found = 0
+    for n, doi in enumerate(dois):
+        if n >= ACS_CDN_PER_RUN:
+            notes.append(f"acs cdn cap {ACS_CDN_PER_RUN} reached ({len(dois) - n} left)")
+            break
+        url, transient = acscdn.toc_image(client, j.id, doi)
+        if not transient:
+            attempts["acs:" + doi] = iso_z(now)
+        if url:
+            found += 1
+            if doi in cands:
+                cands[doi].cdn_image = url
+            else:
+                cands[doi] = Cand(doi, existing=existing[doi], cdn_image=url)
+    return found
+
+
 def pmc_fill(client: HttpClient, j: Journal, cands: dict[str, Cand], existing: dict[str, dict],
              attempts: dict[str, str], now: dt.datetime, notes: list[str]) -> int:
     """Graphical abstracts from PubMed Central for papers still without an image (new and stored), newest first.
@@ -240,10 +274,12 @@ def pmc_fill(client: HttpClient, j: Journal, cands: dict[str, Cand], existing: d
 
     todo: dict[str, str] = {}
     for doi, c in cands.items():
-        if not (c.existing and c.existing["toc_image_url"]):
+        has = (c.existing and c.existing["toc_image_url"]) or c.cdn_image or (c.feed and c.feed.images) or (
+            c.page and c.page.ok and (c.page.og_image or c.page.figure_imgs))
+        if not has:
             todo[doi] = c.existing["date"] if c.existing else now.date().isoformat()
     for doi, p in existing.items():
-        if p["journal"] == j.id and doi not in todo and not p["toc_image_url"]:
+        if p["journal"] == j.id and doi not in todo and doi not in cands and not p["toc_image_url"]:
             todo[doi] = p["date"]
     dois = sorted((d for d in todo if due(d)), key=lambda d: todo[d], reverse=True)[:PMC_LOOKUPS_PER_RUN]
     if not dois:
@@ -408,6 +444,11 @@ def process_journal(
                 st.chem_excluded += 1
                 del cands[doi]
         st.pages_fetched = n
+
+    if use_pages and j.id in acscdn.JOURNALS:
+        found = acs_fill(client, j, cands, existing, attempts, now, st.notes)
+        if found:
+            st.notes.append(f"acs cdn images {found}")
 
     if use_pages and pub.pmc_images:
         found = pmc_fill(client, j, cands, existing, attempts, now, st.notes)

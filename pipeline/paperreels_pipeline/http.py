@@ -25,7 +25,8 @@ DEFAULT_TTL = 24 * 3600
 DEFAULT_MAX_BYTES = 8 * 1024 * 1024
 
 HOST_INTERVALS = {"api.openalex.org": 0.15, "api.crossref.org": 0.5, "www.ncbi.nlm.nih.gov": 0.4,
-                  "pmc-oa-opendata.s3.amazonaws.com": 0.2}
+                  "pmc-oa-opendata.s3.amazonaws.com": 0.2,
+                  "acs.silverchair-cdn.com": 0.25}
 DEFAULT_INTERVAL = 2.0
 
 SECRET_PARAMS = {"mailto", "api_key"}

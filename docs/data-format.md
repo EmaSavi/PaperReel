@@ -40,7 +40,7 @@ interface Paper {
   keywords: string[];       // free keywords (OpenAlex keywords, publisher keywords), lower-case, deduped
   topics: string[];         // OpenAlex topic display names (may be empty when OpenAlex lags)
   toc_image_url: string | null;  // absolute https URL of the graphical abstract, hotlinked
-  image_source: "rss" | "page" | "pmc" | null;  // pmc: open-access copy in PubMed Central
+  image_source: "rss" | "page" | "pmc" | "cdn" | null;  // pmc: PubMed Central copy; cdn: ACS image CDN
   url: string;              // https://doi.org/<doi>
   type: "article" | "preprint";
   sources: string[];        // which sources contributed, e.g. ["rss","crossref","openalex"]
@@ -60,7 +60,10 @@ Rules:
   paper is younger than 10 days (new articles get their figures later). `pipeline/state/page_attempts.json` keeps
   the last try per DOI. Springer Nature thumbnails of other articles (related content, `art%3A<other doi>`) are
   never taken as the paper's figure.
-- PMC images (RSC, Cell Press): papers still without an image are looked up in PubMed Central (NCBI ID converter,
+- ACS CDN images (JACS, Org. Lett., ACS Cent. Sci.): papers the ASAP feed gave no image get the highest-numbered
+  image of the article from `acs.silverchair-cdn.com/.../pap/<doi>/1/<ja|ol|oc><n>_NNNN.png|svg` (images only, no
+  pages; 50 papers per journal and run, newest first; retried every 12 h while younger than 10 days, key `acs:<doi>`).
+- PMC images (every publisher): papers still without an image are looked up in PubMed Central (NCBI ID converter,
   then the article's file list in the AWS Open Data bucket `pmc-oa-opendata`); the open-access ones get the
   graphical abstract (`…-ga.webp`, latest version), hotlinked from the bucket. Not yet deposited: asked again after
   24 h (`page_attempts.json`, key `pmc:<doi>`). Chem. Sci. is fully open access (deposit 1–2 weeks after publication).
