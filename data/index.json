@@ -1,0 +1,2799 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-12T17:01:09Z",
+ "retention_days": 90,
+ "journals": [
+  {
+   "id": "jacs",
+   "name": "Journal of the American Chemical Society",
+   "abbrev": "J. Am. Chem. Soc.",
+   "publisher": "acs",
+   "accent": "#E8A33D",
+   "default": true
+  },
+  {
+   "id": "angew",
+   "name": "Angewandte Chemie International Edition",
+   "abbrev": "Angew. Chem. Int. Ed.",
+   "publisher": "wiley",
+   "accent": "#4F8FE6",
+   "default": true
+  },
+  {
+   "id": "orglett",
+   "name": "Organic Letters",
+   "abbrev": "Org. Lett.",
+   "publisher": "acs",
+   "accent": "#E0604C",
+   "default": true
+  },
+  {
+   "id": "joc",
+   "name": "The Journal of Organic Chemistry",
+   "abbrev": "J. Org. Chem.",
+   "publisher": "acs",
+   "accent": "#3FB68B",
+   "default": true
+  },
+  {
+   "id": "chemsci",
+   "name": "Chemical Science",
+   "abbrev": "Chem. Sci.",
+   "publisher": "rsc",
+   "accent": "#B65FD6",
+   "default": true
+  },
+  {
+   "id": "natchem",
+   "name": "Nature Chemistry",
+   "abbrev": "Nat. Chem.",
+   "publisher": "nature",
+   "accent": "#D9435F",
+   "default": true
+  },
+  {
+   "id": "acscatal",
+   "name": "ACS Catalysis",
+   "abbrev": "ACS Catal.",
+   "publisher": "acs",
+   "accent": "#2FA7B8",
+   "default": false
+  },
+  {
+   "id": "natcatal",
+   "name": "Nature Catalysis",
+   "abbrev": "Nat. Catal.",
+   "publisher": "nature",
+   "accent": "#C2557A",
+   "default": false
+  },
+  {
+   "id": "acscentsci",
+   "name": "ACS Central Science",
+   "abbrev": "ACS Cent. Sci.",
+   "publisher": "acs",
+   "accent": "#D98E2B",
+   "default": false
+  },
+  {
+   "id": "natsynth",
+   "name": "Nature Synthesis",
+   "abbrev": "Nat. Synth.",
+   "publisher": "nature",
+   "accent": "#9C5BD1",
+   "default": false
+  },
+  {
+   "id": "adsc",
+   "name": "Advanced Synthesis & Catalysis",
+   "abbrev": "Adv. Synth. Catal.",
+   "publisher": "wiley",
+   "accent": "#5C7CFA",
+   "default": false
+  },
+  {
+   "id": "chemeurj",
+   "name": "Chemistry – A European Journal",
+   "abbrev": "Chem. Eur. J.",
+   "publisher": "wiley",
+   "accent": "#3E9BD6",
+   "default": false
+  },
+  {
+   "id": "orgchemfront",
+   "name": "Organic Chemistry Frontiers",
+   "abbrev": "Org. Chem. Front.",
+   "publisher": "rsc",
+   "accent": "#4DBF6E",
+   "default": false
+  },
+  {
+   "id": "chemcomm",
+   "name": "Chemical Communications",
+   "abbrev": "Chem. Commun.",
+   "publisher": "rsc",
+   "accent": "#8C6CE0",
+   "default": false
+  },
+  {
+   "id": "orgsyn",
+   "name": "Organic Syntheses",
+   "abbrev": "Org. Synth.",
+   "publisher": "orgsyn",
+   "accent": "#C08A3E",
+   "default": true,
+   "archive_days": 1095
+  },
+  {
+   "id": "nature",
+   "name": "Nature",
+   "abbrev": "Nature",
+   "publisher": "nature",
+   "accent": "#E5484D",
+   "default": false
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "abbrev": "Science",
+   "publisher": "aaas",
+   "accent": "#C9372C",
+   "default": false
+  },
+  {
+   "id": "natcommun",
+   "name": "Nature Communications",
+   "abbrev": "Nat. Commun.",
+   "publisher": "nature",
+   "accent": "#E07A5F",
+   "default": false
+  },
+  {
+   "id": "chem",
+   "name": "Chem",
+   "abbrev": "Chem",
+   "publisher": "cell",
+   "accent": "#F28C38",
+   "default": false
+  },
+  {
+   "id": "chemrxiv",
+   "name": "ChemRxiv",
+   "abbrev": "ChemRxiv",
+   "publisher": "chemrxiv",
+   "accent": "#8A8F98",
+   "default": false
+  }
+ ],
+ "days": [
+  {
+   "date": "2026-12-12",
+   "file": "papers/2026-12-12.json",
+   "count": 14,
+   "updated_at": "2026-12-12T17:01:09Z",
+   "journals": [
+    "chemcomm",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "file": "papers/2026-12-11.json",
+   "count": 115,
+   "updated_at": "2026-12-12T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "file": "papers/2026-12-10.json",
+   "count": 181,
+   "updated_at": "2026-12-12T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "file": "papers/2026-12-09.json",
+   "count": 193,
+   "updated_at": "2026-12-12T04:01:05Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "file": "papers/2026-12-08.json",
+   "count": 148,
+   "updated_at": "2026-12-10T11:01:15Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "file": "papers/2026-12-07.json",
+   "count": 209,
+   "updated_at": "2026-12-12T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "file": "papers/2026-12-06.json",
+   "count": 60,
+   "updated_at": "2026-12-09T09:01:21Z",
+   "journals": [
+    "angew",
+    "chemeurj",
+    "chemrxiv",
+    "jacs",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "file": "papers/2026-12-05.json",
+   "count": 29,
+   "updated_at": "2026-12-09T11:01:16Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "chemcomm",
+    "chemsci",
+    "jacs",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "file": "papers/2026-12-04.json",
+   "count": 131,
+   "updated_at": "2026-12-09T11:01:16Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "file": "papers/2026-12-03.json",
+   "count": 179,
+   "updated_at": "2026-12-12T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett",
+    "orgsyn",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "file": "papers/2026-12-02.json",
+   "count": 160,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "file": "papers/2026-12-01.json",
+   "count": 140,
+   "updated_at": "2026-12-12T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "file": "papers/2026-11-30.json",
+   "count": 176,
+   "updated_at": "2026-12-11T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "file": "papers/2026-11-29.json",
+   "count": 42,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "chemeurj",
+    "chemrxiv",
+    "jacs"
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "file": "papers/2026-11-28.json",
+   "count": 50,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemeurj",
+    "jacs",
+    "natcommun"
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "file": "papers/2026-11-27.json",
+   "count": 69,
+   "updated_at": "2026-12-11T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-26",
+   "file": "papers/2026-11-26.json",
+   "count": 184,
+   "updated_at": "2026-12-11T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "file": "papers/2026-11-25.json",
+   "count": 155,
+   "updated_at": "2026-12-11T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "file": "papers/2026-11-24.json",
+   "count": 179,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "file": "papers/2026-11-23.json",
+   "count": 141,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-22",
+   "file": "papers/2026-11-22.json",
+   "count": 54,
+   "updated_at": "2026-12-09T12:01:10Z",
+   "journals": [
+    "angew",
+    "chemrxiv",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-21",
+   "file": "papers/2026-11-21.json",
+   "count": 44,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "angew",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "file": "papers/2026-11-20.json",
+   "count": 140,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "file": "papers/2026-11-19.json",
+   "count": 140,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "file": "papers/2026-11-18.json",
+   "count": 141,
+   "updated_at": "2026-12-10T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "file": "papers/2026-11-17.json",
+   "count": 169,
+   "updated_at": "2026-12-09T14:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "file": "papers/2026-11-16.json",
+   "count": 157,
+   "updated_at": "2026-12-10T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "file": "papers/2026-11-15.json",
+   "count": 59,
+   "updated_at": "2026-12-09T15:01:14Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "jacs",
+    "natcommun"
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "file": "papers/2026-11-14.json",
+   "count": 46,
+   "updated_at": "2026-12-09T15:01:14Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemeurj",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "file": "papers/2026-11-13.json",
+   "count": 122,
+   "updated_at": "2026-12-09T15:01:14Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "file": "papers/2026-11-12.json",
+   "count": 206,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "file": "papers/2026-11-11.json",
+   "count": 150,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-10",
+   "file": "papers/2026-11-10.json",
+   "count": 139,
+   "updated_at": "2026-12-09T16:01:14Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-09",
+   "file": "papers/2026-11-09.json",
+   "count": 133,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-08",
+   "file": "papers/2026-11-08.json",
+   "count": 16,
+   "updated_at": "2026-12-09T17:01:19Z",
+   "journals": [
+    "angew",
+    "chemrxiv",
+    "jacs"
+   ]
+  },
+  {
+   "date": "2026-11-07",
+   "file": "papers/2026-11-07.json",
+   "count": 21,
+   "updated_at": "2026-12-09T17:01:19Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemrxiv",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-06",
+   "file": "papers/2026-11-06.json",
+   "count": 114,
+   "updated_at": "2026-12-09T17:01:19Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "file": "papers/2026-11-05.json",
+   "count": 162,
+   "updated_at": "2026-12-09T17:01:19Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "file": "papers/2026-11-04.json",
+   "count": 168,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "file": "papers/2026-11-03.json",
+   "count": 166,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "file": "papers/2026-11-02.json",
+   "count": 193,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "file": "papers/2026-11-01.json",
+   "count": 64,
+   "updated_at": "2026-12-09T18:57:16Z",
+   "journals": [
+    "adsc",
+    "chemeurj",
+    "chemrxiv",
+    "jacs",
+    "joc",
+    "natcommun"
+   ]
+  },
+  {
+   "date": "2026-10-31",
+   "file": "papers/2026-10-31.json",
+   "count": 47,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-30",
+   "file": "papers/2026-10-30.json",
+   "count": 133,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-29",
+   "file": "papers/2026-10-29.json",
+   "count": 187,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-10-28",
+   "file": "papers/2026-10-28.json",
+   "count": 138,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-27",
+   "file": "papers/2026-10-27.json",
+   "count": 197,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-26",
+   "file": "papers/2026-10-26.json",
+   "count": 116,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-25",
+   "file": "papers/2026-10-25.json",
+   "count": 46,
+   "updated_at": "2026-12-09T20:01:18Z",
+   "journals": [
+    "acscatal",
+    "chemrxiv",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-24",
+   "file": "papers/2026-10-24.json",
+   "count": 41,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "jacs",
+    "joc",
+    "natcommun"
+   ]
+  },
+  {
+   "date": "2026-10-23",
+   "file": "papers/2026-10-23.json",
+   "count": 141,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "file": "papers/2026-10-22.json",
+   "count": 237,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "file": "papers/2026-10-21.json",
+   "count": 156,
+   "updated_at": "2026-12-09T21:01:17Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-20",
+   "file": "papers/2026-10-20.json",
+   "count": 119,
+   "updated_at": "2026-12-09T21:01:17Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-10-19",
+   "file": "papers/2026-10-19.json",
+   "count": 143,
+   "updated_at": "2026-12-09T21:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-10-18",
+   "file": "papers/2026-10-18.json",
+   "count": 1,
+   "updated_at": "2026-12-08T21:01:14Z",
+   "journals": [
+    "natcommun"
+   ]
+  },
+  {
+   "date": "2026-10-17",
+   "file": "papers/2026-10-17.json",
+   "count": 32,
+   "updated_at": "2026-12-09T22:01:11Z",
+   "journals": [
+    "angew",
+    "chemcomm",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-16",
+   "file": "papers/2026-10-16.json",
+   "count": 134,
+   "updated_at": "2026-12-11T10:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-15",
+   "file": "papers/2026-10-15.json",
+   "count": 180,
+   "updated_at": "2026-12-09T22:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-14",
+   "file": "papers/2026-10-14.json",
+   "count": 182,
+   "updated_at": "2026-12-09T23:01:18Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "file": "papers/2026-10-13.json",
+   "count": 202,
+   "updated_at": "2026-12-09T23:01:18Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-12",
+   "file": "papers/2026-10-12.json",
+   "count": 166,
+   "updated_at": "2026-12-09T23:01:18Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "file": "papers/2026-10-11.json",
+   "count": 61,
+   "updated_at": "2026-12-09T23:01:18Z",
+   "journals": [
+    "adsc",
+    "angew",
+    "chemrxiv",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-10",
+   "file": "papers/2026-10-10.json",
+   "count": 46,
+   "updated_at": "2026-12-10T00:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-09",
+   "file": "papers/2026-10-09.json",
+   "count": 160,
+   "updated_at": "2026-12-10T00:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "file": "papers/2026-10-08.json",
+   "count": 167,
+   "updated_at": "2026-12-10T00:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-10-07",
+   "file": "papers/2026-10-07.json",
+   "count": 161,
+   "updated_at": "2026-12-10T01:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "file": "papers/2026-10-06.json",
+   "count": 150,
+   "updated_at": "2026-12-10T01:01:17Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "file": "papers/2026-10-05.json",
+   "count": 196,
+   "updated_at": "2026-12-10T02:01:09Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-04",
+   "file": "papers/2026-10-04.json",
+   "count": 46,
+   "updated_at": "2026-12-10T02:01:09Z",
+   "journals": [
+    "angew",
+    "chemrxiv",
+    "jacs"
+   ]
+  },
+  {
+   "date": "2026-10-03",
+   "file": "papers/2026-10-03.json",
+   "count": 22,
+   "updated_at": "2026-12-09T18:01:11Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-10-02",
+   "file": "papers/2026-10-02.json",
+   "count": 109,
+   "updated_at": "2026-12-10T02:01:09Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "file": "papers/2026-10-01.json",
+   "count": 155,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-09-30",
+   "file": "papers/2026-09-30.json",
+   "count": 147,
+   "updated_at": "2026-12-10T03:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "nature",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-09-29",
+   "file": "papers/2026-09-29.json",
+   "count": 203,
+   "updated_at": "2026-12-10T03:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "file": "papers/2026-09-28.json",
+   "count": 199,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-09-27",
+   "file": "papers/2026-09-27.json",
+   "count": 37,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemeurj",
+    "chemrxiv",
+    "jacs",
+    "joc",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-26",
+   "file": "papers/2026-09-26.json",
+   "count": 58,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemeurj",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-25",
+   "file": "papers/2026-09-25.json",
+   "count": 89,
+   "updated_at": "2026-12-10T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-24",
+   "file": "papers/2026-09-24.json",
+   "count": 143,
+   "updated_at": "2026-12-10T05:01:11Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett",
+    "science"
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "file": "papers/2026-09-23.json",
+   "count": 189,
+   "updated_at": "2026-12-10T05:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett",
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-09-22",
+   "file": "papers/2026-09-22.json",
+   "count": 198,
+   "updated_at": "2026-12-10T05:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-21",
+   "file": "papers/2026-09-21.json",
+   "count": 195,
+   "updated_at": "2026-12-10T06:01:11Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "nature",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-20",
+   "file": "papers/2026-09-20.json",
+   "count": 43,
+   "updated_at": "2026-12-10T06:01:11Z",
+   "journals": [
+    "chemrxiv",
+    "jacs",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-19",
+   "file": "papers/2026-09-19.json",
+   "count": 30,
+   "updated_at": "2026-12-10T06:01:11Z",
+   "journals": [
+    "acscatal",
+    "angew",
+    "chemcomm",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-18",
+   "file": "papers/2026-09-18.json",
+   "count": 117,
+   "updated_at": "2026-12-10T06:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-17",
+   "file": "papers/2026-09-17.json",
+   "count": 140,
+   "updated_at": "2026-12-10T06:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natchem",
+    "natcommun",
+    "natsynth",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-16",
+   "file": "papers/2026-09-16.json",
+   "count": 146,
+   "updated_at": "2026-12-10T07:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chem",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "natsynth",
+    "nature",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-15",
+   "file": "papers/2026-09-15.json",
+   "count": 169,
+   "updated_at": "2026-12-10T07:01:11Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcatal",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-14",
+   "file": "papers/2026-09-14.json",
+   "count": 132,
+   "updated_at": "2026-12-10T07:01:11Z",
+   "journals": [
+    "acscatal",
+    "acscentsci",
+    "angew",
+    "chemcomm",
+    "chemeurj",
+    "chemrxiv",
+    "chemsci",
+    "jacs",
+    "joc",
+    "natcommun",
+    "orgchemfront",
+    "orglett"
+   ]
+  },
+  {
+   "date": "2026-09-13",
+   "file": "papers/2026-09-13.json",
+   "count": 7,
+   "updated_at": "2026-12-11T04:01:13Z",
+   "journals": [
+    "acscatal",
+    "adsc",
+    "chemcomm",
+    "joc"
+   ]
+  },
+  {
+   "date": "2026-08-18",
+   "file": "papers/2026-08-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-08-11",
+   "file": "papers/2026-08-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-08-10",
+   "file": "papers/2026-08-10.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-08-04",
+   "file": "papers/2026-08-04.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-07-30",
+   "file": "papers/2026-07-30.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-07-29",
+   "file": "papers/2026-07-29.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-07-20",
+   "file": "papers/2026-07-20.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-06-25",
+   "file": "papers/2026-06-25.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-06-18",
+   "file": "papers/2026-06-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-06-11",
+   "file": "papers/2026-06-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-06-02",
+   "file": "papers/2026-06-02.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-05-15",
+   "file": "papers/2026-05-15.json",
+   "count": 2,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-05-08",
+   "file": "papers/2026-05-08.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-05-07",
+   "file": "papers/2026-05-07.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-05-04",
+   "file": "papers/2026-05-04.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-04-16",
+   "file": "papers/2026-04-16.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-04-15",
+   "file": "papers/2026-04-15.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-04-13",
+   "file": "papers/2026-04-13.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-04-06",
+   "file": "papers/2026-04-06.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-04-01",
+   "file": "papers/2026-04-01.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-03-18",
+   "file": "papers/2026-03-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-03-06",
+   "file": "papers/2026-03-06.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2026-02-24",
+   "file": "papers/2026-02-24.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-12-31",
+   "file": "papers/2025-12-31.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-12-19",
+   "file": "papers/2025-12-19.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-12-11",
+   "file": "papers/2025-12-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-12-10",
+   "file": "papers/2025-12-10.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-11-20",
+   "file": "papers/2025-11-20.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-11-19",
+   "file": "papers/2025-11-19.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-11-13",
+   "file": "papers/2025-11-13.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-10-30",
+   "file": "papers/2025-10-30.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-10-29",
+   "file": "papers/2025-10-29.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-10-28",
+   "file": "papers/2025-10-28.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-10-06",
+   "file": "papers/2025-10-06.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-09-11",
+   "file": "papers/2025-09-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-09-10",
+   "file": "papers/2025-09-10.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-09-09",
+   "file": "papers/2025-09-09.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-09-08",
+   "file": "papers/2025-09-08.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-08-21",
+   "file": "papers/2025-08-21.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-08-14",
+   "file": "papers/2025-08-14.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-07-07",
+   "file": "papers/2025-07-07.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-06-23",
+   "file": "papers/2025-06-23.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-06-20",
+   "file": "papers/2025-06-20.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-06-19",
+   "file": "papers/2025-06-19.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-06-18",
+   "file": "papers/2025-06-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-05-30",
+   "file": "papers/2025-05-30.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "file": "papers/2025-05-01.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-04-11",
+   "file": "papers/2025-04-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-04-10",
+   "file": "papers/2025-04-10.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-04-09",
+   "file": "papers/2025-04-09.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-03-31",
+   "file": "papers/2025-03-31.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-03-17",
+   "file": "papers/2025-03-17.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-03-13",
+   "file": "papers/2025-03-13.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-03-05",
+   "file": "papers/2025-03-05.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-02-28",
+   "file": "papers/2025-02-28.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-02-26",
+   "file": "papers/2025-02-26.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-02-24",
+   "file": "papers/2025-02-24.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-02-18",
+   "file": "papers/2025-02-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2025-02-17",
+   "file": "papers/2025-02-17.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-12-31",
+   "file": "papers/2024-12-31.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-12-17",
+   "file": "papers/2024-12-17.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-12-05",
+   "file": "papers/2024-12-05.json",
+   "count": 2,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-11-28",
+   "file": "papers/2024-11-28.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-11-27",
+   "file": "papers/2024-11-27.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-11-21",
+   "file": "papers/2024-11-21.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-11-19",
+   "file": "papers/2024-11-19.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-11-08",
+   "file": "papers/2024-11-08.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-10-30",
+   "file": "papers/2024-10-30.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-10-18",
+   "file": "papers/2024-10-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-10-17",
+   "file": "papers/2024-10-17.json",
+   "count": 2,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-10-09",
+   "file": "papers/2024-10-09.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-10-08",
+   "file": "papers/2024-10-08.json",
+   "count": 2,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-08-14",
+   "file": "papers/2024-08-14.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-08-07",
+   "file": "papers/2024-08-07.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-07-01",
+   "file": "papers/2024-07-01.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-06-28",
+   "file": "papers/2024-06-28.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-06-14",
+   "file": "papers/2024-06-14.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-05-16",
+   "file": "papers/2024-05-16.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-05-10",
+   "file": "papers/2024-05-10.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-04-11",
+   "file": "papers/2024-04-11.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-04-05",
+   "file": "papers/2024-04-05.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-04-03",
+   "file": "papers/2024-04-03.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-03-27",
+   "file": "papers/2024-03-27.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-03-24",
+   "file": "papers/2024-03-24.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-03-13",
+   "file": "papers/2024-03-13.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-02-21",
+   "file": "papers/2024-02-21.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-02-14",
+   "file": "papers/2024-02-14.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2024-01-24",
+   "file": "papers/2024-01-24.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  },
+  {
+   "date": "2023-12-18",
+   "file": "papers/2023-12-18.json",
+   "count": 1,
+   "updated_at": "2026-12-07T20:38:11Z",
+   "journals": [
+    "orgsyn"
+   ]
+  }
+ ]
+}
